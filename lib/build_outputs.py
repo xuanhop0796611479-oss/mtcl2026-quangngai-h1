@@ -104,14 +104,16 @@ def build_dashboard(daily, monthly, ms, out_path, gen_ts=None, xa_fail=None, cel
     payload={'daily':daily,'monthly':monthly,'ms':ms,
              'xa_fail':xa_fail or [], 'cell4g':cell4g or {},
              'xa_date':xa_date or '', 'cell4g_date':cell4g_date or ''}
-    DATA=json.dumps(payload, ensure_ascii=False, default=str)
+    DATA=json.dumps(payload, ensure_ascii=False, default=str).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
     tpl=open(os.path.join(HERE,'dashboard_template.html'), encoding='utf-8').read()
     js=open(os.path.join(HERE,'app_template.js'), encoding='utf-8').read()
     # Nội suy Chart.js để file tự chứa, chia sẻ được cả khi không có mạng
     chartjs_path=os.path.join(HERE,'vendor','chart.umd.min.js')
+    if not os.path.exists(chartjs_path):
+        chartjs_path=os.path.join(HERE,'chart.umd.min.js')
     chartjs=open(chartjs_path, encoding='utf-8').read() if os.path.exists(chartjs_path) else ''
     html=(tpl.replace('__CHARTJS__', chartjs)
-             .replace('__GENTS__', gen_ts)
+             .replace('__GENTS__', __import__('html').escape(str(gen_ts)))
              .replace('__DATA__', DATA)
              .replace('<script src="app.js"></script>', '<script>\n'+js+'\n</script>'))
     open(out_path,'w',encoding='utf-8').write(html)
