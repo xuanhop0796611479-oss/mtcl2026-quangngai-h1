@@ -74,13 +74,21 @@ footer{text-align:center;color:#8494a8;font-size:12px;margin:20px 0}/* ===== T�
 @media (max-width:380px){
   .cards,.mini{grid-template-columns:1fr}
 }
+
+.table-tools{display:flex;align-items:center;gap:12px;padding:10px 0;position:sticky;top:0;background:white;z-index:3}
+.table-tools input{width:280px;max-width:65%;padding:8px;border:1px solid #cbd5e1;border-radius:6px}
+.table-tools span{font-size:12px;color:#64748b}
+.column-filters td{padding:5px;background:#eef3f8}
+.column-filters input{width:100%;min-width:65px;padding:6px;border:1px solid #cbd5e1;border-radius:4px}
+.sort-indicator{font-size:10px}th{cursor:pointer}
+.period-state{display:inline-block;font-size:10.5px;font-weight:600;padding:3px 7px;margin-left:5px;border-radius:6px;background:#fff3d6;color:#805400;vertical-align:middle}.period-state[hidden]{display:none}
 </style></head>
 <body><div class="wrap">
 <header>
 <h1>DASHBOARD MTCL2026 &mdash; QUẢNG NGÃI</h1>
-<div class="sub">Chỉ tiêu chất lượng mạng lưới &bull; Type III.3 &bull; Kỳ báo cáo: __KYBC__</div>
+<div class="sub">Chỉ tiêu chất lượng mạng lưới &bull; Type III.3 &bull; Kỳ báo cáo: <span id="kyBc">—</span></div>
 <span class="badge">Nguồn: sMartF MobiFone + DS_MS online</span>
-<span class="badge" style="background:rgba(255,255,255,.28);font-weight:700">📅 Số liệu tính đến: __GENTS__</span>
+<span class="badge" style="background:rgba(255,255,255,.28);font-weight:700">📅 Trang được dựng lúc: <span id="genTs">__GENTS__</span></span>
 <div style="margin-top:14px">
 <button id="btnUpdate" style="background:#fff;color:#0b3d91;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18)">🔄 Cập nhật dữ liệu</button>
 </div>
@@ -91,10 +99,11 @@ footer{text-align:center;color:#8494a8;font-size:12px;margin:20px 0}/* ===== T�
 <span id="updHint" style="opacity:.9">Lưu ý: không nhập tài khoản/mật khẩu trực tiếp lên trang chia sẻ này — tài khoản chỉ dùng phía người phụ trách để đảm bảo an toàn.</span>
 </div>
 </header>
+<div class="note" id="dataFreshness" role="status"></div>
 <div id="topcards" class="cards"></div>
 <div class="tabs">
 <button class="tab active" data-t="1">📈 KPI theo ngày</button>
-<button class="tab" data-t="2">📊 Lũy kế tháng 09</button>
+<button class="tab" data-t="2">📊 Lũy kế T<span class="jMonth">—</span> <span id="monthlyDataState" class="period-state" hidden></span></button>
 <button class="tab" data-t="3">📡 Báo cáo mất sóng</button>
 <button class="tab" data-t="4">🚫 Xã/phường chưa đạt</button>
 <button class="tab" data-t="5">📶 Cell 4G lưu lượng = 0</button>
@@ -102,7 +111,7 @@ footer{text-align:center;color:#8494a8;font-size:12px;margin:20px 0}/* ===== T�
 <div class="panel active" id="p1">
 <div class="grid2">
 <div class="chartbox"><h3>MTCL_2026 theo ngày (ngưỡng ≥95,5)</h3><div class="cw"><canvas id="cMtcl"></canvas></div></div>
-<div class="chartbox"><h3>Tỷ lệ Xã/Phường đạt MTCL (ngưỡng ≥94%)</h3><div class="cw"><canvas id="cXa"></canvas></div></div>
+<div class="chartbox"><h3>Tỷ lệ Xã/Phường đạt MTCL (ngưỡng ≥90%)</h3><div class="cw"><canvas id="cXa"></canvas></div></div>
 <div class="chartbox"><h3>MLL_TIME theo ngày (phút, ngưỡng ≤41,24)</h3><div class="cw"><canvas id="cMll"></canvas></div></div>
 <div class="chartbox"><h3>Thành phần HTMT (KPI/QOS/VHKT)</h3><div class="cw"><canvas id="cHtmt"></canvas></div></div>
 </div>
@@ -112,7 +121,7 @@ footer{text-align:center;color:#8494a8;font-size:12px;margin:20px 0}/* ===== T�
 <div class="panel" id="p2">
 <div id="mmini" class="mini"></div>
 <div class="grid2">
-<div class="chartbox"><h3>Thành phần đánh giá lũy kế tháng 09</h3><div class="cw"><canvas id="cRadar"></canvas></div></div>
+<div class="chartbox"><h3>Thành phần đánh giá lũy kế T<span class="jMonth">—</span></h3><div class="cw"><canvas id="cRadar"></canvas></div></div>
 <div class="chartbox"><h3>So sánh với ngưỡng Type III.3</h3><div class="cw"><canvas id="cBar2"></canvas></div></div>
 </div>
 <div class="note" id="mnote"></div>
@@ -129,7 +138,7 @@ footer{text-align:center;color:#8494a8;font-size:12px;margin:20px 0}/* ===== T�
 <div class="scroll" style="max-height:220px"><table id="tOn"></table></div>
 <h2 class="sec" style="margin-top:18px">Chi tiết top trạm mất sóng nhiều</h2>
 <div class="scroll"><table id="tFreq"></table></div>
-<div class="note">Dữ liệu mất sóng lấy từ sheet <b>DS_MS online ngày</b> (Google Sheets) &bull; lọc tỉnh Quảng Ngãi &bull; ảnh chụp thời điểm 21/09/2026. Đơn vị thời gian: phút.</div>
+<div class="note">Dữ liệu mất sóng lấy từ sheet <b>DS_MS online ngày</b> (Google Sheets) &bull; lọc tỉnh Quảng Ngãi &bull; trang được dựng lúc <span id="snapDate">—</span>. Đơn vị thời gian: phút.</div>
 </div>
 <div class="panel" id="p4">
 <div id="xamini" class="mini"></div>
@@ -157,48 +166,5 @@ footer{text-align:center;color:#8494a8;font-size:12px;margin:20px 0}/* ===== T�
 const D=__DATA__;
 </script>
 <script src="app.js"></script>
-<script>
-/* ===== Tu dong cap nhat ngay / thang hien tai (chay moi lan mo trang) ===== */
-(function(){
-  function p2(n){return (n<10?'0':'')+n;}
-  var now=new Date();
-  var dd=p2(now.getDate()), mm=p2(now.getMonth()+1), yy=now.getFullYear();
-  var hh=p2(now.getHours()), mi=p2(now.getMinutes());
 
-  // 1) Ky bao cao: tu ngay 01 dau thang den ngay hien tai (luy ke thang hien tai)
-  var sub=document.querySelector('header .sub');
-  if(sub){
-    sub.innerHTML='Ch\u1ec9 ti\u00eau ch\u1ea5t l\u01b0\u1ee3ng m\u1ea1ng l\u01b0\u1edbi \u2022 Type III.3 \u2022 '
-      +'K\u1ef3 b\u00e1o c\u00e1o: 01/'+mm+' \u2013 '+dd+'/'+mm+'/'+yy+' (l\u0169y k\u1ebf th\u00e1ng '+mm+')';
-  }
-
-  // 2) Du phong: neu __GENTS__ chua duoc build thay thi hien thoi diem mo trang
-  document.querySelectorAll('header .badge').forEach(function(b){
-    if(b.textContent.indexOf('S\u1ed1 li\u1ec7u t\u00ednh \u0111\u1ebfn')>-1 && b.textContent.indexOf('__GENTS__')>-1){
-      b.innerHTML='\ud83d\udcc5 S\u1ed1 li\u1ec7u t\u00ednh \u0111\u1ebfn: '+dd+'/'+mm+'/'+yy+' '+hh+':'+mi;
-    }
-  });
-
-  // 3) Nhan tab "Luy ke thang MM"
-  document.querySelectorAll('.tab').forEach(function(t){
-    if(t.textContent.indexOf('L\u0169y k\u1ebf th\u00e1ng')>-1){
-      t.innerHTML=t.innerHTML.replace(/L\u0169y k\u1ebf th\u00e1ng\s*\d*/,'L\u0169y k\u1ebf th\u00e1ng '+mm);
-    }
-  });
-
-  // 4) Tieu de bieu do "...luy ke thang MM"
-  document.querySelectorAll('.chartbox h3').forEach(function(h){
-    if(h.textContent.toLowerCase().indexOf('l\u0169y k\u1ebf th\u00e1ng')>-1){
-      h.innerHTML=h.innerHTML.replace(/(l\u0169y k\u1ebf th\u00e1ng)\s*\d*/i,'$1 '+mm);
-    }
-  });
-
-  // 5) "anh chup thoi diem DD/MM/YYYY" trong ghi chu Tab mat song
-  document.querySelectorAll('.note').forEach(function(n){
-    if(n.innerHTML.indexOf('\u1ea3nh ch\u1ee5p th\u1eddi \u0111i\u1ec3m')>-1){
-      n.innerHTML=n.innerHTML.replace(/(\u1ea3nh ch\u1ee5p th\u1eddi \u0111i\u1ec3m\s*)\d{1,2}\/\d{1,2}\/\d{4}/,'$1'+dd+'/'+mm+'/'+yy);
-    }
-  });
-})();
-</script>
 </body></html>
