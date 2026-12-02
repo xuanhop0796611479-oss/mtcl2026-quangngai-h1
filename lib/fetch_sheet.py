@@ -13,9 +13,11 @@ def download_csv(path, sheet_url=None):
     else:
         sid, gid = SHEET_ID, GID
     url="https://docs.google.com/spreadsheets/d/%s/export?format=csv&gid=%s"%(sid, gid)
-    subprocess.run(["curl","-skL","-o",path,url], check=True)
-    if not os.path.exists(path) or os.path.getsize(path)<1000:
-        raise RuntimeError("Không tải được CSV từ Google Sheet (kiểm tra quyền chia sẻ / mạng).")
+    import urllib.request
+    req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+    with urllib.request.urlopen(req,timeout=40) as r:data=r.read()
+    if not data or data.lstrip().startswith(b'<'):raise RuntimeError('Google Sheet khong tra ve CSV')
+    with open(path,'wb') as f:f.write(data)
     return path
 
 def analyze(csv_path, province_kw="Quảng Ngãi"):

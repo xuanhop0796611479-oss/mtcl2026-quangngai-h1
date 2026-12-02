@@ -22,19 +22,14 @@ def _load_kpi():
 
 
 def _download_csv():
-    sid = os.environ.get("SHEET_ID") or fetch_sheet.SHEET_ID
-    gid = os.environ.get("SHEET_GID") or fetch_sheet.GID
-    url = ("https://docs.google.com/spreadsheets/d/%s/export?format=csv&gid=%s"
-           % (sid, gid))
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        data = r.read()
-    tmp = "/tmp/ds_ms.csv"
-    with open(tmp, "wb") as f:
-        f.write(data)
-    if len(data) < 1000:
-        raise RuntimeError("CSV tai ve qua nho - kiem tra quyen chia se cua Sheet.")
-    return tmp
+    import io
+    sid=os.environ.get('SHEET_ID') or fetch_sheet.SHEET_ID
+    gid=os.environ.get('SHEET_GID') or fetch_sheet.GID
+    url='https://docs.google.com/spreadsheets/d/%s/export?format=csv&gid=%s'%(sid,gid)
+    req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+    with urllib.request.urlopen(req,timeout=30) as r:data=r.read()
+    if not data or data.lstrip().startswith(b'<'):raise RuntimeError('DS_MS khong tra ve CSV')
+    return io.BytesIO(data)
 
 
 def _inject_head(html):
@@ -53,20 +48,17 @@ def _inject_head(html):
 
 
 def _render_html():
-    csv = _download_csv()
-    ms = fetch_sheet.analyze(csv)
-    kpi = _load_kpi()
-    daily = kpi.get("daily", [])
-    monthly = kpi.get("monthly")
-    out = "/tmp/dashboard.html"
-    build_outputs.build_dashboard(
-        daily, monthly, ms, out,
-        xa_fail=kpi.get("xa_fail", []),
-        cell4g=kpi.get("cell4g", {}),
-        xa_date=kpi.get("xa_date", ""),
-        cell4g_date=kpi.get("cell4g_date", ""),
-    )
-    html = Path(out).read_text(encoding="utf-8")
+    kpi=_load_kpi()
+    status=dict(kpi.get('update_status') or {})
+    errors=list(status.get('errors') or [])
+    try:ms=fetch_sheet.analyze(_download_csv())
+    except Exception:
+        ms={'summary':{'records':0,'total_min':0,'ongoing':0,'sites':0},'longest':[],'freq':[],'cause':{},'net':{},'ongoing_list':[]}
+        errors.append('DS_MS chua tai duoc; so 0 o tab mat song khong phai so lieu xac nhan.')
+    status['errors']=errors
+    html=build_outputs.build_dashboard(kpi.get('daily',[]),kpi.get('monthly'),ms,None,
+        xa_fail=kpi.get('xa_fail',[]),cell4g=kpi.get('cell4g',{}),
+        xa_date=kpi.get('xa_date',''),cell4g_date=kpi.get('cell4g_date',''),update_status=status)
     return _inject_head(html)
 
 
@@ -80,8 +72,7 @@ class handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
         except Exception as e:
-            import traceback
-            msg = "Loi khi dung dashboard:\n%s\n\n%s" % (e, traceback.format_exc())
+            msg = "Khong dung duoc dashboard. Kiem tra Vercel Function Logs va data/kpi.json."
             self.send_response(500)
             self.send_header("Content-Type", "text/plain; charset=utf-8")
             self.end_headers()

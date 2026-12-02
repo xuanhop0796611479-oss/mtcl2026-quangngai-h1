@@ -16,31 +16,12 @@ def _rows(ws, hr, prov):
         return None
     return H, ci
 
-def extract_kpi(day_xlsx, month_xlsx):
-    wb=openpyxl.load_workbook(day_xlsx, data_only=True); ws=wb.active; hr=3
-    H,ci=_rows(ws,hr,PROV)
-    keys={'xa':'Tỷ lệ Xã/phường đạt MTCL 2026','mtcl':'MTCL_2026','dg':'Đánh giá','kpi':'HTMT_KPI',
-          'qos':'HTMT_QOS','vhkt':'HTMT_VHKT','mll':'MLL_TIME','traffic':'Traffic All (GB)','sotram':'Số lượng trạm'}
-    ix={k:ci(v) for k,v in keys.items()}
-    daily=[]
-    for r in range(hr+1, ws.max_row+1):
-        prov=ws.cell(r,4).value
-        if prov and PROV in str(prov):
-            v=[ws.cell(r,c).value for c in range(1,47)]; s=str(v[1])
-            daily.append({'date':'%s/%s'%(s[6:8],s[4:6]),'xa':v[ix['xa']],'mtcl':v[ix['mtcl']],'dg':v[ix['dg']],
-                'kpi':v[ix['kpi']],'qos':v[ix['qos']],'vhkt':v[ix['vhkt']],'mll':v[ix['mll']],'traffic':v[ix['traffic']]})
-    daily.sort(key=lambda x:x['date'])
-    wm=openpyxl.load_workbook(month_xlsx, data_only=True); wsm=wm.active; mr=4
-    HM,cim=_rows(wsm,mr,PROV)
-    mk={'xa':'Tỷ lệ Xã','mtcl':'MTCL_2026','dg':'Đánh giá','kpi':'HTMT_KPI','qos':'HTMT_QOS',
-        'vhkt':'HTMT_VHKT','mll':'MLL_TIME','sotram':'Số lượng trạm','sl_xa':'SL Xã'}
-    mix={k:cim(v) for k,v in mk.items()}
-    monthly=None
-    for r in range(mr+1, wsm.max_row+1):
-        if wsm.cell(r,4).value and PROV in str(wsm.cell(r,4).value):
-            v=[wsm.cell(r,c).value for c in range(1,47)]
-            monthly={k:v[mix[k]] for k in mk}; break
-    return daily, monthly
+def extract_kpi(day_xlsx, month_xlsx, province=PROV):
+    # The legacy parser assumed header row 3/4 and province column D.
+    # Use the header-aware reader for ALL callers (including the Windows updater).
+    from kpi_reader import read_daily, read_monthly
+    return read_daily(day_xlsx, province), read_monthly(month_xlsx, province)
+
 
 def build_excel(day_xlsx, month_xlsx, ms, out_path):
     thin=Side('thin', color='BFBFBF'); bd=Border(thin,thin,thin,thin)
@@ -95,7 +76,7 @@ def build_excel(day_xlsx, month_xlsx, ms, out_path):
         [[x['site'],x['net'],x['district'],x['min'],x['start'],x['cause'] or '-'] for x in ms['ongoing_list']])
     out.save(out_path)
 
-def build_dashboard(daily, monthly, ms, out_path, gen_ts=None, xa_fail=None, cell4g=None, xa_date=None, cell4g_date=None):
+def build_dashboard(daily, monthly, ms, out_path, gen_ts=None, xa_fail=None, cell4g=None, xa_date=None, cell4g_date=None, update_status=None):
     import datetime
     if gen_ts is None:
         vn=datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=7)
@@ -103,7 +84,7 @@ def build_dashboard(daily, monthly, ms, out_path, gen_ts=None, xa_fail=None, cel
 
     payload={'daily':daily,'monthly':monthly,'ms':ms,
              'xa_fail':xa_fail or [], 'cell4g':cell4g or {},
-             'xa_date':xa_date or '', 'cell4g_date':cell4g_date or ''}
+             'xa_date':xa_date or '', 'cell4g_date':cell4g_date or '', 'update_status':update_status or {}}
     DATA=json.dumps(payload, ensure_ascii=False, default=str).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
     tpl=open(os.path.join(HERE,'dashboard_template.html'), encoding='utf-8').read()
     js=open(os.path.join(HERE,'app_template.js'), encoding='utf-8').read()
@@ -116,7 +97,9 @@ def build_dashboard(daily, monthly, ms, out_path, gen_ts=None, xa_fail=None, cel
              .replace('__GENTS__', __import__('html').escape(str(gen_ts)))
              .replace('__DATA__', DATA)
              .replace('<script src="app.js"></script>', '<script>\n'+js+'\n</script>'))
-    open(out_path,'w',encoding='utf-8').write(html)
+    if out_path is not None:
+        open(out_path,'w',encoding='utf-8').write(html)
+    return html
 
 
 # ================== 2 BÁO CÁO BỞ SUNG ==================
@@ -208,7 +191,7 @@ def extract_xa_fail(xa_xlsx, province=PROV):
     if hr is None:
         hr, H=_find_header(ws, ['Xã', 'MTCL'])
     if hr is None:
-        return [], ''
+        wb.close(); raise ValueError('Khong tim thay header bao cao XA')
     ix={
         'xa':_first(_col_index(H,'Xã/Phường'), _col_index(H,'Xã')),
         'tinh':_col_index(H,'Tỉnh'),
@@ -224,7 +207,7 @@ def extract_xa_fail(xa_xlsx, province=PROV):
     def cell(row, key):
         i=ix.get(key)
         return row[i] if (i is not None and i<len(row)) else None
-    out=[]; date_str=''
+    out=[]; date_str=''; valid_rows=0; observed_dates=set()
     for r in range(hr+1, ws.max_row+1):
         row=[ws.cell(r,c).value for c in range(1, ws.max_column+1)]
         if all(v is None or str(v).strip()=='' for v in row):
@@ -232,18 +215,30 @@ def extract_xa_fail(xa_xlsx, province=PROV):
         # lọc tỉnh nếu có cột tỉnh
         if ix['tinh'] is not None:
             tv=cell(row,'tinh')
-            if not tv or province not in str(tv):
+            from kpi_reader import norm
+            if not tv or norm(province) not in norm(tv):
                 continue
         dg=cell(row,'dg'); dgn=_norm(dg).replace(' ','') if dg is not None else ''
         xa=cell(row,'xa')
         if not xa or str(xa).strip()=='':
             continue
+        from kpi_reader import parse_date
+        actual_date=parse_date(cell(row,'ngay'))
+        if actual_date is None: raise ValueError('Dong XA khong co ngay du lieu hop le')
+        observed_dates.add(actual_date)
+        valid_rows += 1
+        if ix['ngay'] is not None and not date_str:
+            from kpi_reader import parse_date
+            dt = parse_date(cell(row,'ngay'))
+            if dt: date_str = dt.strftime('%d/%m/%Y')
         # chỉ giữ KHÔNG ĐẠT (dgn đã bỏ dấu: 'dat' = đạt)
         if dgn=='dat':
             continue
         if ix['ngay'] is not None and not date_str:
             nv=cell(row,'ngay')
-            if nv: date_str=str(nv).strip()
+            from kpi_reader import parse_date
+            dt=parse_date(nv)
+            if dt: date_str=dt.strftime('%d/%m/%Y')
         out.append({
             'xa':str(xa).strip(),
             'mtcl':_to_num(cell(row,'mtcl')),
@@ -255,6 +250,9 @@ def extract_xa_fail(xa_xlsx, province=PROV):
             'traffic':_to_num(cell(row,'traffic')),
         })
     out.sort(key=lambda x:(x['mtcl'] if x['mtcl'] is not None else 999))
+    wb.close()
+    if len(observed_dates)>1:raise ValueError('Bao cao XA chua nhieu ngay; can xuat mot ngay')
+    if not valid_rows or not date_str: raise ValueError('Bao cao XA rong/khong co ngay du lieu hop le')
     return out, date_str
 
 
@@ -266,7 +264,7 @@ def extract_4g_zero(g4_xlsx, province=PROV):
     if hr is None:
         hr, H=_find_header(ws, ['eUTrancell'])
     if hr is None:
-        return {'list':[], 'summary':{'total':0,'zero':0}}, ''
+        wb.close(); raise ValueError('Khong tim thay header bao cao 4G')
     # Ưu tiên cột 'Old' theo yêu cầu (liệt kê eUTraCell Old). Cột 'New' thường
     # để trống nên nếu lấy New sẽ ra rỗng. Khớp linh hoạt cả 'eUTraCell' lẫn
     # 'eUTrancell', kể cả khi header có thêm chữ 'Name'.
@@ -289,7 +287,7 @@ def extract_4g_zero(g4_xlsx, province=PROV):
     def cell(row, key):
         i=ix.get(key)
         return row[i] if (i is not None and i<len(row)) else None
-    zero=[]; total=0; date_str=''
+    zero=[]; total=0; date_str=''; observed_dates=set()
     for r in range(hr+1, ws.max_row+1):
         row=[ws.cell(r,c).value for c in range(1, ws.max_column+1)]
         if all(v is None or str(v).strip()=='' for v in row):
@@ -299,15 +297,22 @@ def extract_4g_zero(g4_xlsx, province=PROV):
             continue
         if ix['prov'] is not None:
             pv=cell(row,'prov')
-            if pv and province not in str(pv):
+            from kpi_reader import norm
+            if not pv or norm(province) not in norm(pv):
                 continue
+        from kpi_reader import parse_date
+        actual_date=parse_date(cell(row,'ngay'))
+        if actual_date is None:raise ValueError('Dong 4G khong co ngay du lieu hop le')
+        observed_dates.add(actual_date)
         total+=1
         tr=_to_num(cell(row,'traffic'))
         if ix['ngay'] is not None and not date_str:
             nv=cell(row,'ngay')
-            if nv: date_str=str(nv).strip()
+            from kpi_reader import parse_date
+            dt=parse_date(nv)
+            if dt: date_str=dt.strftime('%d/%m/%Y')
         # TRAFFIC_4G (MB) = 0 (ô trống => coi như không có lưu lượng = 0)
-        if tr is None or tr==0:
+        if tr is not None and tr==0:
             zero.append({
                 'cell':str(cellname).strip(),
                 'enb':str(cell(row,'enb')).strip() if cell(row,'enb') is not None else '',
@@ -316,5 +321,8 @@ def extract_4g_zero(g4_xlsx, province=PROV):
             })
     zero.sort(key=lambda x:x['cell'])
     summary={'total':total, 'zero':len(zero)}
+    wb.close()
+    if len(observed_dates)>1:raise ValueError('Bao cao 4G chua nhieu ngay; can xuat mot ngay')
+    if not total or not date_str: raise ValueError('Bao cao 4G rong/khong co ngay du lieu hop le')
     return {'list':zero, 'summary':summary}, date_str
 

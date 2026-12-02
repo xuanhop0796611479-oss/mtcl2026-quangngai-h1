@@ -63,7 +63,7 @@ def _wait_render(fr,to=120):
         st=aw.get_attribute("style") if aw else ""
         if aw is None or "none" in (st or ""): return True
         time.sleep(1)
-    return False
+    raise RuntimeError('Bao cao van dang tai sau 120 giay; khong xuat')
 
 
 def _open_mtcl_leaf(p, sub_labels, leaf):
@@ -76,26 +76,85 @@ def _open_mtcl_leaf(p, sub_labels, leaf):
 
 
 def _open_ran4g_general(p):
-    for lb in ["ran4g", "RAN4G", "RAN 4G"]:
-        btn=p.locator("div.side-menu-button:has-text('%s')"%lb)
-        if btn.count()>0:
-            btn.first.click(); break
+    found=False
+    for lb in ['RAN4G','ran4g','RAN 4G']:
+        loc=p.locator('div.side-menu-button').filter(has_text=__import__('re').compile('^'+lb+'$',__import__('re').I))
+        if loc.count():loc.first.click();found=True;break
+    if not found:raise RuntimeError('Khong tim thay menu RAN4G')
     time.sleep(1.5)
-    _hover_first(p, ["EUTrancell", "eUTrancell", "EUTRANCELL"]); time.sleep(1.5)
-    _click_leaf(p, "General"); time.sleep(14)
+    if not _hover_first(p,['EUTRANCELL','EUTrancell','eUTrancell']):raise RuntimeError('Khong tim thay EUTRANCELL')
+    time.sleep(1.5)
+    _hover_first(p,['GENERAL','General']);time.sleep(1.5)
+    if not _click_leaf(p,'TỪ NGÀY ĐẾN NGÀY'):
+        if not _click_leaf(p,'General'):raise RuntimeError('Khong tim thay General/Tu ngay den ngay')
+    time.sleep(14)
+    for label in ['Từ ngày đến ngày','TỪ NGÀY ĐẾN NGÀY']:
+        loc=p.get_by_text(label,exact=True)
+        if loc.count() and loc.first.is_visible():
+            try:loc.first.click();time.sleep(2)
+            except Exception:pass
+            break
     ifr=p.query_selector("iframe[src*='ReportViewer.aspx']")
+    if not ifr:raise RuntimeError('Khong tim thay iframe bao cao 4G')
     return ifr.content_frame()
 
 
+def _parameter_fields(fr):
+    return fr.evaluate("""() => Array.from(document.querySelectorAll('input[id*=txtValue], select[id*=ddValue]')).filter(e=>e.offsetParent!==null).map(e=>{
+      const label=document.querySelector('label[for="'+e.id+'"]');
+      const cell=e.closest('td');
+      let text=label?label.textContent:'';
+      if(!text && cell && cell.previousElementSibling)text=cell.previousElementSibling.textContent;
+      if(!text && cell)text=cell.textContent;
+      return {id:e.id,label:text.trim(),tag:e.tagName,options:e.options?Array.from(e.options).map(o=>({text:o.textContent.trim(),value:o.value})):[]};
+    })""")
+
+
 def _set_date_range(fr, frm, to):
-    ids=fr.eval_on_selector_all(
-        "input[type=text][id*='txtValue']",
-        "els=>els.filter(e=>e.offsetParent!==null).map(e=>e.id)")
-    if len(ids)>=2:
-        fr.fill('#'+ids[0], frm)
-        fr.fill('#'+ids[1], to)
-        return True
-    return False
+    from kpi_reader import norm
+    fields=_parameter_fields(fr)
+    print('[i] Tham so ngay:',[(f['id'],f['label']) for f in fields])
+    start=next((f for f in fields if 'tu ngay' in norm(f['label']) or 'from date' in norm(f['label'])),None)
+    end=next((f for f in fields if 'den ngay' in norm(f['label']) or 'to date' in norm(f['label'])),None)
+    if not start or not end:
+        raise RuntimeError('Khong nhan dien duoc TU NGAY/DEN NGAY; khong dien vao o ten cell')
+    for field,value in [(start,frm),(end,to)]:
+        loc=fr.locator('[id="'+field['id']+'"]')
+        loc.fill(value);loc.press('Tab')
+        if loc.input_value().strip()!=value:
+            raise RuntimeError('Ngay bi reset sau khi nhap: '+field['label'])
+    print('[i] Ky NGAY: %s -> %s'%(frm,to))
+    return True
+
+
+def _set_month(fr, from_date, to_date=None):
+    from kpi_reader import norm
+    import re
+    month,_,year=map(int,from_date.split('/'))
+    done=set()
+    # Refresh fields after each selection: ReportViewer may rebuild controls on change.
+    for kind,wanted in [('year',year),('month',month)]:
+        fields=_parameter_fields(fr)
+        for f in fields:
+            label=norm(f['label']).strip(' :')
+            match=(label in ('nam','year','tu nam','den nam')) if kind=='year' else (label in ('thang','month','tu thang','den thang'))
+            if not match:continue
+            loc=fr.locator('[id="'+f['id']+'"]')
+            if f['tag']=='SELECT':
+                option=next((o for o in f['options'] if re.fullmatch(r'(?:thang |nam )?0?'+str(wanted),norm(o['text']))),None)
+                if not option:raise RuntimeError('Khong co ky yeu cau trong '+f['label'])
+                loc.select_option(option['value'])
+            else:loc.fill(str(wanted));loc.press('Tab')
+            done.add(kind);time.sleep(1)
+    if done!={'month','year'}:
+        # A report using date-range parameters instead of month/year controls.
+        labels=[norm(f['label']) for f in _parameter_fields(fr)]
+        if any('tu ngay' in x for x in labels) and any('den ngay' in x for x in labels):
+            import calendar
+            _set_date_range(fr,from_date,to_date or '%d/%d/%d'%(month,calendar.monthrange(year,month)[1],year))
+        else:
+            raise RuntimeError('Chua chon duoc THANG/NAM. Can anh tham so bao cao THANG; khong xuat ky mac dinh.')
+    print('[i] Ky THANG: %02d/%04d'%(month,year))
 
 
 def _set_province_any(fr, province):
@@ -115,13 +174,29 @@ def _submit(fr):
                 el.click(); return True
             except Exception:
                 pass
-    return False
+    raise RuntimeError('Khong tim thay nut View Report')
 
 
 def _export_excel(page, fr, out_path):
-    with page.expect_download(timeout=90000) as di:
-        fr.evaluate("()=>{$find('ReportViewerControl').exportReport('EXCELOPENXML');}")
-    di.value.save_as(out_path)
+    from pathlib import Path
+    import openpyxl
+    target=Path(out_path);tmp=target.with_name(target.stem+'.download.xlsx')
+    target.parent.mkdir(parents=True,exist_ok=True)
+    for attempt in range(2):
+        with page.expect_download(timeout=90000) as di:
+            fr.evaluate("()=>{$find('ReportViewerControl').exportReport('EXCELOPENXML');}")
+        di.value.save_as(str(tmp))
+        try:
+            wb=openpyxl.load_workbook(tmp,read_only=True,data_only=True)
+            count=sum(1 for ws in wb for row in ws.iter_rows(values_only=True) if any(v is not None for v in row))
+            wb.close()
+            if count<2:raise ValueError('File Excel rong/chi co tieu de')
+            tmp.replace(target);return
+        except Exception as e:
+            tmp.unlink(missing_ok=True)
+            if attempt:raise RuntimeError('Excel xuat van rong/khong hop le sau retry: '+str(e))
+            print('[!] Excel rong; View Report va xuat lai mot lan')
+            _submit(fr);time.sleep(6);_wait_render(fr);time.sleep(4)
 
 
 def _goto_retry(p, url, tries=4, timeout=120000):
@@ -160,15 +235,16 @@ def run(user, password, out_day, out_month, from_date, to_date, province="Quang 
         p=ctx.new_page()
         _login(p, user, password)
         fr=_open_mtcl_leaf(p, ["T\u1ec8NH_TH\u00c0NH PH\u1ed0","T\u1ec8NH_TH\u00c0NH"], "NG\u00c0Y"); time.sleep(2)
-        fr.fill("#ReportViewerControl_ctl04_ctl03_txtValue", from_date)
-        fr.fill("#ReportViewerControl_ctl04_ctl05_txtValue", to_date)
-        fr.eval_on_selector("#ReportViewerControl_ctl04_ctl09_ddValue", SEL_PROV % province)
-        fr.click("#ReportViewerControl_ctl04_ctl00"); time.sleep(6); _wait_render(fr); time.sleep(4)
+        _set_date_range(fr,from_date,to_date)
+        if not _set_province_any(fr,province):raise RuntimeError('Khong chon duoc tinh')
+        _submit(fr); time.sleep(6); _wait_render(fr); time.sleep(4)
         _export_excel(p, fr, out_day)
         print("[OK] da xuat bao cao NGAY:", out_day)
         _goto_retry(p, REPORT); time.sleep(10)
         fr=_open_mtcl_leaf(p, ["T\u1ec8NH_TH\u00c0NH PH\u1ed0","T\u1ec8NH_TH\u00c0NH"], "TH\u00c1NG"); time.sleep(2)
-        fr.click("#ReportViewerControl_ctl04_ctl00"); time.sleep(6); _wait_render(fr); time.sleep(4)
+        _set_month(fr,from_date,to_date)
+        if not _set_province_any(fr,province):raise RuntimeError('Khong chon duoc tinh trong bao cao THANG')
+        _submit(fr); time.sleep(6); _wait_render(fr); time.sleep(4)
         _export_excel(p, fr, out_month)
         print("[OK] da xuat bao cao THANG:", out_month)
         b.close()
@@ -186,7 +262,8 @@ def run_extra(user, password, out_xa, out_4g, xa_date, g4_date, province="Quang 
         try:
             fr=_open_mtcl_leaf(p, ["PH\u01af\u1edcNG_X\u00c3","X\u00c3_PH\u01af\u1edcNG","X\u00c3/PH\u01af\u1edcNG","X\u00c3"], "NG\u00c0Y"); time.sleep(2)
             _set_date_range(fr, xa_date, xa_date)
-            _set_province_any(fr, province); time.sleep(1)
+            if not _set_province_any(fr,province):raise RuntimeError('Khong chon duoc tinh')
+            time.sleep(1)
             _submit(fr); time.sleep(6); _wait_render(fr); time.sleep(4)
             _export_excel(p, fr, out_xa)
             got["xa"]=True
@@ -197,7 +274,8 @@ def run_extra(user, password, out_xa, out_4g, xa_date, g4_date, province="Quang 
             p.goto(REPORT, timeout=60000, wait_until="domcontentloaded"); time.sleep(10)
             fr=_open_ran4g_general(p); time.sleep(2)
             _set_date_range(fr, g4_date, g4_date)
-            _set_province_any(fr, province); time.sleep(1)
+            if not _set_province_any(fr,province):raise RuntimeError('Khong chon duoc tinh')
+            time.sleep(1)
             _submit(fr); time.sleep(6); _wait_render(fr); time.sleep(4)
             _export_excel(p, fr, out_4g)
             got["g4"]=True
@@ -213,10 +291,10 @@ if __name__=="__main__":
     u=os.environ.get("SMARTF_USER"); pw_=os.environ.get("SMARTF_PASS")
     if not u or not pw_:
         sys.exit("Thieu SMARTF_USER / SMARTF_PASS (dat trong .env hoac bien moi truong).")
-    today=datetime.date.today()
+    today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=7)).date()
     yday=today-datetime.timedelta(days=1)
     frm="%d/1/%d"%(today.month, today.year)
-    to="%d/%d/%d"%(today.month, today.day, today.year)
+    to="%d/%d/%d"%(yday.month, yday.day, yday.year)
     yd="%d/%d/%d"%(yday.month, yday.day, yday.year)
     run(u, pw_, "day.xlsx", "month.xlsx", frm, to)
     run_extra(u, pw_, "xa.xlsx", "cell4g.xlsx", yd, yd)
