@@ -25,10 +25,32 @@ def main(user=None,password=None):
         if not got.get('xa'):errors.append('XA chua tai duoc; giu nguyen ngay so lieu cu')
         if not got.get('g4'):errors.append('4G chua tai duoc; giu nguyen ngay so lieu cu')
     except Exception as e:errors.append('Bao cao bo sung: '+str(e))
+    # ---- TAB 6: bao cao VLR theo Site (1Thuê bao VLR > SITES > Ngày, ngay lien truoc) ----
+    # Loi VLR KHONG lam hong KPI chinh: giu nguyen du lieu VLR cu (neu co) + ghi canh bao.
+    vlr=data/'vlr.new.xlsx';vlr.unlink(missing_ok=True);vlr_ok=False
+    try:
+        import fetch_vlr,vlr_reader
+        try:
+            fetch_vlr.run_vlr(user,password,str(vlr),last)
+            vsrc=vlr
+        except Exception as e_auto:
+            # Du phong: nguoi dung tu xuat Excel 'VLR SITES > Ngay' tu sMartF va luu thanh data/vlr_manual.xlsx
+            manual=data/'vlr_manual.xlsx'
+            if not manual.exists():raise
+            print('[!] Tu dong lay VLR loi (%s); dung file thu cong %s'%(e_auto,manual.name))
+            vsrc=manual
+        vdata=vlr_reader.read_vlr(str(vsrc),expected_date=last)
+        if not vdata.get('sites'):raise ValueError('Bao cao VLR 0 site')
+        payload['vlr']=vdata;payload['vlr_error']=None;vlr_ok=(vsrc==vlr)
+        print('[OK] VLR ngay %s: %d site, tong %s'%(vdata['date'],len(vdata['sites']),vdata['summary']['total']))
+    except Exception as e:
+        errors.append('VLR: '+str(e));payload['vlr_error']=str(e)
+        print('[CANH BAO] Khong lay duoc bao cao VLR: %s -> giu nguyen du lieu VLR cu (neu co)'%e)
     save(payload,data/'kpi.json',errors)
     day.replace(data/'day.xlsx');month.replace(data/'month.xlsx')
     for p,dest in [(xa,'xa.xlsx'),(g4,'cell4g.xlsx')]:
         if p.exists():p.replace(data/dest)
+    if vlr_ok and vlr.exists():vlr.replace(data/'vlr.xlsx')
     for e in errors:print('[CANH BAO]',e)
     print('[OK] kpi.json da luu voi KPI chinh dung ky. Bao cao bo sung co ngay so lieu rieng.')
     return payload

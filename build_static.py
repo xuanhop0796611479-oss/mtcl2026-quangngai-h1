@@ -47,7 +47,7 @@ def main():
     ms = fetch_sheet.analyze(csv_p)
     daily, monthly = build_outputs.extract_kpi(day_x, month_x)
 
-    print('==> [3/3] Dựng trang tĩnh public/index.html')
+    print('==> [4/4] Dựng trang tĩnh public/index.html')
     # vendor chart.js: build_outputs tìm lib/vendor/chart.umd.min.js -> copy từ static
     vend = os.path.join(LIB, 'vendor'); os.makedirs(vend, exist_ok=True)
     import shutil
@@ -63,8 +63,22 @@ def main():
         urllib.request.urlretrieve(_cdn, _chart_dst)
         print('[OK] đã tải Chart.js về', _chart_dst)
     gen_ts = (datetime.datetime.utcnow() + datetime.timedelta(hours=7)).strftime('%d/%m/%Y %H:%M') + ' (giờ VN)'
+    # Tab 6: VLR ngày (ngày liền trước) + VLR chuẩn. Lỗi VLR không làm hỏng 5 tab cũ.
+    vlr = None; vlr_chuan = None; vlr_x = os.path.join(OUT_DIR, 'raw_vlr.xlsx')
+    try:
+        import json as _json
+        import fetch_vlr, vlr_reader
+        _bp = os.path.join(HERE, 'data', 'vlr_chuan.json')
+        if os.path.exists(_bp):
+            with open(_bp, encoding='utf-8') as _f: vlr_chuan = _json.load(_f)
+        _yday = today - datetime.timedelta(days=1)
+        print('==> [3/4] Lấy báo cáo VLR SITES NGÀY (%s)' % _yday.strftime('%d/%m/%Y'))
+        fetch_vlr.run_vlr(user, pwd, vlr_x, _yday, province=province)
+        vlr = vlr_reader.read_vlr(vlr_x, expected_date=_yday)
+    except Exception as _e:
+        print('[!] Không lấy được VLR (tab 6 sẽ báo chưa có số liệu):', _e)
     out_html = os.path.join(OUT_DIR, 'index.html')
-    build_outputs.build_dashboard(daily, monthly, ms, out_html, gen_ts=gen_ts)
+    build_outputs.build_dashboard(daily, monthly, ms, out_html, gen_ts=gen_ts, vlr=vlr, vlr_chuan=vlr_chuan)
 
     # đổi nút "Cập nhật" (vốn dành cho chat) thành nhãn thông báo tự động
     html = open(out_html, encoding='utf-8').read()
@@ -78,7 +92,7 @@ def main():
     open(out_html, 'w', encoding='utf-8').write(html)
 
     # dọn file thô, chỉ giữ trang tĩnh để publish
-    for f in (day_x, month_x, csv_p):
+    for f in (day_x, month_x, csv_p, vlr_x):
         try: os.remove(f)
         except OSError: pass
     print('\n\u2705 Xong: %s' % out_html)

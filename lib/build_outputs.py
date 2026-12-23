@@ -76,7 +76,7 @@ def build_excel(day_xlsx, month_xlsx, ms, out_path):
         [[x['site'],x['net'],x['district'],x['min'],x['start'],x['cause'] or '-'] for x in ms['ongoing_list']])
     out.save(out_path)
 
-def build_dashboard(daily, monthly, ms, out_path, gen_ts=None, xa_fail=None, cell4g=None, xa_date=None, cell4g_date=None, update_status=None):
+def build_dashboard(daily, monthly, ms, out_path, gen_ts=None, xa_fail=None, cell4g=None, xa_date=None, cell4g_date=None, update_status=None, vlr=None, vlr_chuan=None):
     import datetime
     if gen_ts is None:
         vn=datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=7)
@@ -84,7 +84,8 @@ def build_dashboard(daily, monthly, ms, out_path, gen_ts=None, xa_fail=None, cel
 
     payload={'daily':daily,'monthly':monthly,'ms':ms,
              'xa_fail':xa_fail or [], 'cell4g':cell4g or {},
-             'xa_date':xa_date or '', 'cell4g_date':cell4g_date or '', 'update_status':update_status or {}}
+             'xa_date':xa_date or '', 'cell4g_date':cell4g_date or '', 'update_status':update_status or {},
+             'vlr':vlr, 'vlr_chuan':vlr_chuan}   # tab 6 - Bien dong VLR (them moi, khong doi 5 tab cu)
     DATA=json.dumps(payload, ensure_ascii=False, default=str).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
     tpl=open(os.path.join(HERE,'dashboard_template.html'), encoding='utf-8').read()
     js=open(os.path.join(HERE,'app_template.js'), encoding='utf-8').read()

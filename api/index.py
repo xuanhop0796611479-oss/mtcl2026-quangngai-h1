@@ -21,6 +21,17 @@ def _load_kpi():
     return {}
 
 
+def _load_vlr_chuan():
+    # VLR chuan (bao cao VLR thang) - chi doc, thieu thi tab 6 hien "Chua co du lieu VLR chuan".
+    p = ROOT / "data" / "vlr_chuan.json"
+    if p.exists():
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+    return None
+
+
 def _download_csv():
     import io
     sid=os.environ.get('SHEET_ID') or fetch_sheet.SHEET_ID
@@ -58,7 +69,8 @@ def _render_html():
     status['errors']=errors
     html=build_outputs.build_dashboard(kpi.get('daily',[]),kpi.get('monthly'),ms,None,
         xa_fail=kpi.get('xa_fail',[]),cell4g=kpi.get('cell4g',{}),
-        xa_date=kpi.get('xa_date',''),cell4g_date=kpi.get('cell4g_date',''),update_status=status)
+        xa_date=kpi.get('xa_date',''),cell4g_date=kpi.get('cell4g_date',''),update_status=status,
+        vlr=kpi.get('vlr'),vlr_chuan=_load_vlr_chuan())
     return _inject_head(html)
 
 

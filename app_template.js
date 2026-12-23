@@ -306,3 +306,230 @@ if (!D.ms.longest.length && !D.ms.freq.length) {
     search.addEventListener('input',render);inputs.forEach(input=>input.addEventListener('input',render));render();
   });
 })();
+
+// ================= TAB 6: Biến động VLR (bổ sung; KHÔNG sửa code 5 tab phía trên) =================
+(function(){
+  const box=document.getElementById('p6');
+  if(!box) return;
+  try{
+    const CH=(D.vlr_chuan && Array.isArray(D.vlr_chuan.sites))?D.vlr_chuan:null;
+    const DL=(D.vlr && Array.isArray(D.vlr.sites))?D.vlr:null;
+    const esc=v=>reportEscape(v);
+    const norm=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D')
+      .replace(/\s+/g,' ').trim().toUpperCase();
+    const clean=s=>String(s==null?'':s).replace(/\s+/g,' ').trim();
+    const isNum=v=>typeof v==='number'&&isFinite(v);
+    const fInt=v=>isNum(v)?Number(v).toLocaleString('vi-VN',{maximumFractionDigits:0}):'—';
+    const fDelta=v=>isNum(v)?(v>0?'+':'')+Number(v).toLocaleString('vi-VN',{maximumFractionDigits:0}):'—';
+    const fPct=v=>isNum(v)?(v>0?'+':'')+v.toFixed(2).replace('.',',')+'%':'—';
+    const ST={up:{t:'Tăng',c:'up'},down:{t:'Giảm',c:'down'},same:{t:'Không đổi',c:'same'},
+              'new':{t:'Site mới',c:'new'},na:{t:'Chưa có dữ liệu',c:'na'}};
+
+    const banner=document.getElementById('vlrBanner');
+    const baseLbl=document.getElementById('vlrBaseLbl');
+    const sumNote=document.getElementById('vlrSummary');
+    const baseLabel=CH?clean(CH.label||('VLR chuẩn '+(CH.period||''))):'';
+    if(baseLbl) baseLbl.textContent=baseLabel?('('+baseLabel+')'):'';
+
+    const bannerHtml=[];
+    if(DL && DL.demo) bannerHtml.push('<div class="vlr-banner demo">⚠️ DỮ LIỆU DEMO: số liệu mô phỏng để xem thử giao diện tab — KHÔNG phải số liệu sMartF thật.</div>');
+    if(!CH) bannerHtml.push('<div class="vlr-banner missing">Chưa có dữ liệu VLR chuẩn (data/vlr_chuan.json). Tab chưa thể so sánh biến động.</div>');
+    if(!DL) bannerHtml.push('<div class="vlr-banner missing">Chưa có số liệu VLR ngày (báo cáo sMartF “1Thuê bao VLR &gt; SITES &gt; Ngày” chưa được lấy). Các site chuẩn hiển thị trạng thái “Chưa có dữ liệu”.</div>');
+    if(banner) banner.innerHTML=bannerHtml.join('');
+
+    const dayMap={};
+    if(DL) DL.sites.forEach(s=>{const k=norm(s.site); if(k && !(k in dayMap)) dayMap[k]=s;});
+    const rows=[]; const seen={};
+    function addRow(b,d){
+      const bt=b?Number(b.total):null, dt=d?Number(d.total):null;
+      let st='na', delta=null, pct=null;
+      if(!CH){ st='na'; }
+      else if(!b && d){ st='new'; delta=isNum(dt)?dt:null; }
+      else if(b && !d){ st='na'; }
+      else if(b && d){
+        delta=(isNum(dt)?dt:0)-(isNum(bt)?bt:0);
+        pct=(isNum(bt)&&bt>0)?delta*100/bt:null;
+        st=delta>0?'up':(delta<0?'down':'same');
+      }
+      const site=clean((b&&b.site)||(d&&d.site)||'');
+      const xa=clean((d&&d.xa)||(b&&b.xa)||'');
+      rows.push({site:site, xa:xa, base:b?bt:null, day:d?dt:null, delta:delta, pct:pct, st:st});
+    }
+    if(CH) CH.sites.forEach(b=>{
+      const k=norm(b.site); if(!k||seen[k]) return; seen[k]=1;
+      addRow(b, dayMap[k]||null);
+    });
+    if(DL) DL.sites.forEach(d=>{
+      const k=norm(d.site); if(!k||seen[k]) return; seen[k]=1;
+      addRow(null, d);
+    });
+
+    let sBase=0,sDay=0,matched=0,miss=0,news=0,upN=0,downN=0,sameN=0,newTot=0,missBase=0;
+    rows.forEach(r=>{
+      if(r.base!=null && r.day!=null){matched++; sBase+=r.base||0; sDay+=r.day||0;}
+      if(r.st==='up'){upN++;} else if(r.st==='down'){downN++;} else if(r.st==='same'){sameN++;}
+      else if(r.st==='na' && r.base!=null){miss++; missBase+=r.base||0;}
+      else if(r.st==='new'){news++; newTot+=(r.day||0);}
+    });
+    const diff=sBase>0?sDay-sBase:(matched?sDay:null);
+    const diffPct=(sBase>0)?diff*100/sBase:null;
+    const baseTotal=(CH&&CH.summary&&isNum(Number(CH.summary.total)))?Number(CH.summary.total):(CH?(sBase+missBase):null);
+
+    const mini=document.getElementById('vlrmini');
+    if(mini) mini.innerHTML=
+      '<div class="c"><div class="v">'+esc(fInt(matched?sDay:null))+'</div><div class="l">VLR ngày (chỉ site khớp chuẩn)</div></div>'+
+      '<div class="c '+(diff>0?'g':(diff<0?'r':''))+'"><div class="v">'+esc(fDelta(diff))+'</div><div class="l">Chênh lệch vs chuẩn'+(isNum(diffPct)?' ('+esc(fPct(diffPct))+')':'')+'</div></div>'+
+      '<div class="c r"><div class="v">'+esc(fInt(downN))+'</div><div class="l">Site giảm</div></div>'+
+      '<div class="c g"><div class="v">'+esc(fInt(upN))+'</div><div class="l">Site tăng</div></div>'+
+      '<div class="c"><div class="v">'+esc(fInt(sameN))+'</div><div class="l">Site không đổi</div></div>'+
+      '<div class="c o"><div class="v">'+esc(fInt(news))+'</div><div class="l">Site mới (chuẩn = 0)'+(news?' • '+esc(fInt(newTot))+' VLR':'')+'</div></div>'+
+      '<div class="c o"><div class="v">'+esc(fInt(miss))+'</div><div class="l">Chưa có dữ liệu (site chuẩn thiếu báo cáo ngày)</div></div>'+
+      '<div class="c"><div class="v">'+esc(fInt(baseTotal))+'</div><div class="l">'+esc(baseLabel||'VLR chuẩn')+(CH?' • '+esc(fInt(CH.sites.length))+' site':'')+'</div></div>';
+
+    if(sumNote) sumNote.innerHTML=
+      'Ngày số liệu VLR: <b>'+esc(DL?reportDateLabel(DL.date):'—')+'</b> • VLR chuẩn: <b>'+esc(baseLabel||'—')+'</b>'+
+      (CH?' ('+esc(fInt(CH.sites.length))+' site)':'')+' • Site khớp: <b>'+esc(fInt(matched))+'</b>'+
+      ' • Site mới: '+esc(fInt(news))+(news?' ('+esc(fInt(newTot))+' VLR, không cộng vào tổng)':'')+
+      ' • Thiếu dữ liệu: '+esc(fInt(miss))+(miss?' ('+esc(fInt(missBase))+' VLR chuẩn, không cộng vào tổng và không tính giảm 100%)':'')+
+      ' • Tổng VLR ngày chỉ cộng các site khớp chuẩn.';
+
+    function mkChart(id,list,color){
+      const cv=document.getElementById(id);
+      if(!cv || typeof Chart==='undefined') return;
+      new Chart(cv,{type:'bar',data:{labels:list.map(r=>r.site),datasets:[{label:'Chênh lệch VLR',data:list.map(r=>r.delta),backgroundColor:color}]},
+        options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+          tooltip:{callbacks:{afterLabel:ctx=>{const r=list[ctx.dataIndex];return 'Phường/Xã: '+((r&&r.xa)||'—');}}}},
+          scales:{x:{grid:{color:'#eef2f7'}},y:{ticks:{font:{size:11}}}}}});
+    }
+    const downList=rows.filter(r=>isNum(r.delta)&&r.delta<0).sort((a,b)=>a.delta-b.delta).slice(0,15);
+    const upList=rows.filter(r=>isNum(r.delta)&&r.delta>0).sort((a,b)=>b.delta-a.delta).slice(0,15);
+    mkChart('cVlrDown',downList,'#e53935');
+    mkChart('cVlrUp',upList,'#2e7d32');
+
+    // Gom theo Phường/Xã — chỉ cộng các site có trong cả chuẩn và báo cáo ngày
+    const wards={};
+    rows.forEach(r=>{
+      const k=norm(r.xa)||'(KHONG RO)';
+      const w=wards[k]||(wards[k]={name:clean(r.xa)||'(Không rõ)',nBase:0,nDay:0,nMatch:0,sBase:0,sDay:0,down:0,up:0,miss:0,news:0});
+      if(r.base!=null) w.nBase++;
+      if(r.day!=null) w.nDay++;
+      if(r.base!=null && r.day!=null){
+        w.nMatch++; w.sBase+=r.base||0; w.sDay+=r.day||0;
+        if(r.delta>0) w.up++; else if(r.delta<0) w.down++;
+      } else if(r.base!=null){ w.miss++; }
+      else if(r.day!=null){ w.news++; }
+    });
+    const wardRows=Object.keys(wards).map(k=>{
+      const w=wards[k];
+      return {name:w.name, nBase:w.nBase, nMatch:w.nMatch, sBase:w.sBase, sDay:w.sDay,
+        delta:w.nMatch?w.sDay-w.sBase:null, pct:(w.nMatch&&w.sBase>0)?(w.sDay-w.sBase)*100/w.sBase:null,
+        down:w.down, up:w.up, miss:w.miss, news:w.news};
+    });
+
+    function buildTable(opts){
+      const table=document.getElementById(opts.id); if(!table) return;
+      const tools=document.getElementById(opts.tools);
+      const state={sc:opts.defaultCol, asc:opts.defaultAsc!==false};
+      let searchEl=null,countEl=null,selEl=null;
+      if(tools){
+        tools.innerHTML='';
+        searchEl=document.createElement('input');searchEl.type='search';searchEl.placeholder=opts.placeholder||'Tìm…';
+        searchEl.setAttribute('aria-label',opts.placeholder||'Tìm trong bảng');
+        tools.appendChild(searchEl);
+        if(opts.statusFilter){
+          selEl=document.createElement('select');selEl.id='vlrStatus';selEl.setAttribute('aria-label','Lọc theo trạng thái');
+          [['ALL','Trạng thái: Tất cả'],['down','Giảm'],['up','Tăng'],['same','Không đổi'],['new','Site mới'],['na','Chưa có dữ liệu']].forEach(p=>{
+            const o=document.createElement('option');o.value=p[0];o.textContent=p[1];selEl.appendChild(o);
+          });
+          tools.appendChild(selEl);
+        }
+        countEl=document.createElement('span');countEl.className='vlr-count';tools.appendChild(countEl);
+      }
+      opts.rows.forEach((r,i)=>{
+        r._s=norm(opts.search(r));
+      });
+      const cols=opts.cols;
+      function render(){
+        const q=norm(searchEl?searchEl.value:'');
+        const st=selEl?selEl.value:'ALL';
+        let list=opts.rows.filter(r=>{
+          if(st!=='ALL' && r.st!==st) return false;
+          return !q || r._s.includes(q);
+        });
+        if(state.sc!=null && cols[state.sc]){
+          list=list.slice().sort((a,b)=>{
+            const va=cols[state.sc].sort(a), vb=cols[state.sc].sort(b);
+            const na=(va==null||va===''||(typeof va==='number'&&!isFinite(va)));
+            const nb=(vb==null||vb===''||(typeof vb==='number'&&!isFinite(vb)));
+            if(na&&nb) return 0;
+            if(na) return 1;               // thiếu dữ liệu luôn xếp cuối
+            if(nb) return -1;
+            let cmp;
+            if(typeof va==='number'&&typeof vb==='number') cmp=va-vb;
+            else cmp=String(va).localeCompare(String(vb),'vi',{numeric:true,sensitivity:'base'});
+            return state.asc?cmp:-cmp;
+          });
+        }
+        let html='<thead><tr>';
+        cols.forEach((c,i)=>{
+          const mark=i===state.sc?(state.asc?' ▲':' ▼'):' ↕';
+          html+='<th class="'+(c.cls||'')+'" data-ci="'+i+'" aria-sort="'+(i===state.sc?(state.asc?'ascending':'descending'):'none')+'" title="Bấm để sắp xếp">'+
+                esc(c.label)+'<span class="sort-indicator">'+mark+'</span></th>';
+        });
+        html+='</tr></thead><tbody>';
+        if(!list.length) html+='<tr><td colspan="'+cols.length+'">'+esc(opts.empty||'Không có dữ liệu.')+'</td></tr>';
+        list.forEach((r,i)=>{ html+='<tr>'+cols.map(c=>c.cell(r,i)).join('')+'</tr>'; });
+        html+='</tbody>';
+        table.innerHTML=html;
+        table.querySelectorAll('thead th').forEach(th=>{
+          th.addEventListener('click',()=>{
+            const i=Number(th.getAttribute('data-ci'));
+            state.asc=(state.sc===i)?!state.asc:true;
+            state.sc=i; render();
+          });
+        });
+        if(countEl) countEl.textContent=list.length+' / '+opts.rows.length+' dòng';
+      }
+      if(searchEl) searchEl.addEventListener('input',render);
+      if(selEl) selEl.addEventListener('change',render);
+      render();
+    }
+
+    rows.forEach((r,i)=>{r._i=i;});
+    buildTable({
+      id:'tVlr', tools:'vlrSiteTools', rows:rows, defaultCol:5, defaultAsc:true, statusFilter:true,
+      placeholder:'Tìm theo site / phường xã…', empty:'Không có site nào.',
+      search:r=>[r.site,r.xa,ST[r.st].t,r.base,r.day,r.delta].join(' '),
+      cols:[
+        {label:'#',cls:'',sort:r=>r._i,cell:(r,i)=>'<td>'+(i+1)+'</td>'},
+        {label:'Site',cls:'l',sort:r=>r.site,cell:r=>'<td class="l"><b>'+esc(r.site)+'</b></td>'},
+        {label:'Phường/Xã',cls:'l',sort:r=>r.xa,cell:r=>'<td class="l">'+esc(r.xa||'—')+'</td>'},
+        {label:'VLR chuẩn',sort:r=>r.base!=null?r.base:(CH&&r.day!=null?0:null),cell:r=>'<td>'+(r.base!=null?esc(fInt(r.base)):(CH&&r.day!=null?'0':'—'))+'</td>'},
+        {label:'VLR ngày',sort:r=>r.day,cell:r=>'<td>'+(r.day!=null?esc(fInt(r.day)):'—')+'</td>'},
+        {label:'Chênh lệch',sort:r=>r.delta,cell:r=>'<td class="'+(r.delta>0?'vlr-up':(r.delta<0?'vlr-down':''))+'">'+esc(fDelta(r.delta))+'</td>'},
+        {label:'% thay đổi',sort:r=>r.pct,cell:r=>'<td>'+esc(fPct(r.pct))+'</td>'},
+        {label:'Trạng thái',sort:r=>ST[r.st].t,cell:r=>'<td><span class="tag '+ST[r.st].c+'">'+esc(ST[r.st].t)+'</span></td>'}
+      ]
+    });
+
+    buildTable({
+      id:'tVlrXa', tools:'vlrXaTools', rows:wardRows, defaultCol:6, defaultAsc:true, statusFilter:false,
+      placeholder:'Tìm theo phường / xã…', empty:'Không có dữ liệu phường/xã.',
+      search:r=>[r.name,r.sBase,r.sDay,r.down,r.up,r.miss,r.news].join(' '),
+      cols:[
+        {label:'#',sort:r=>r.name,cell:(r,i)=>'<td>'+(i+1)+'</td>'},
+        {label:'Phường/Xã',cls:'l',sort:r=>r.name,cell:r=>'<td class="l"><b>'+esc(r.name)+'</b></td>'},
+        {label:'Site chuẩn',sort:r=>r.nBase,cell:r=>'<td>'+esc(fInt(r.nBase))+'</td>'},
+        {label:'Site khớp',sort:r=>r.nMatch,cell:r=>'<td>'+esc(fInt(r.nMatch))+'</td>'},
+        {label:'VLR chuẩn (khớp)',sort:r=>r.sBase,cell:r=>'<td>'+esc(fInt(r.sBase))+'</td>'},
+        {label:'VLR ngày (khớp)',sort:r=>r.sDay,cell:r=>'<td>'+esc(fInt(r.sDay))+'</td>'},
+        {label:'Chênh lệch',sort:r=>r.delta,cell:r=>'<td class="'+(r.delta>0?'vlr-up':(r.delta<0?'vlr-down':''))+'">'+esc(fDelta(r.delta))+'</td>'},
+        {label:'% thay đổi',sort:r=>r.pct,cell:r=>'<td>'+esc(fPct(r.pct))+'</td>'},
+        {label:'Site giảm',sort:r=>r.down,cell:r=>'<td>'+esc(fInt(r.down))+'</td>'},
+        {label:'Site tăng',sort:r=>r.up,cell:r=>'<td>'+esc(fInt(r.up))+'</td>'},
+        {label:'Thiếu dữ liệu',sort:r=>r.miss,cell:r=>'<td>'+esc(fInt(r.miss))+'</td>'},
+        {label:'Site mới',sort:r=>r.news,cell:r=>'<td>'+esc(fInt(r.news))+'</td>'}
+      ]
+    });
+  }catch(e){ console.error('Loi tab Bien dong VLR (khong anh huong tab khac):', e); }
+})();

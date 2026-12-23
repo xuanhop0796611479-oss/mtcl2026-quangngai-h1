@@ -82,6 +82,26 @@ footer{text-align:center;color:#8494a8;font-size:12px;margin:20px 0}/* ===== T�
 .column-filters input{width:100%;min-width:65px;padding:6px;border:1px solid #cbd5e1;border-radius:4px}
 .sort-indicator{font-size:10px}th{cursor:pointer}
 .period-state{display:inline-block;font-size:10.5px;font-weight:600;padding:3px 7px;margin-left:5px;border-radius:6px;background:#fff3d6;color:#805400;vertical-align:middle}.period-state[hidden]{display:none}
+/* ===== Tab 6: Biến động VLR (CSS chỉ áp dụng trong #p6, không đổi 5 tab cũ) ===== */
+#p6 .vlr-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 6px}
+#p6 .vlr-tools input[type=search]{flex:1 1 220px;max-width:320px;padding:8px;border:1px solid #cbd5e1;border-radius:6px}
+#p6 .vlr-tools select{padding:8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;font-size:12.5px}
+#p6 .vlr-tools .vlr-count{font-size:12px;color:#64748b}
+#p6 .vlr-banner{display:flex;gap:8px;align-items:flex-start;border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:12px;line-height:1.5}
+#p6 .vlr-banner.demo{background:#fff3d6;border:1px solid #f0c36d;color:#7a4b00;font-weight:600}
+#p6 .vlr-banner.missing{background:#f3f6fa;border:1px solid #dbe4ee;color:#3b4a5a}
+#p6 .vlr-scroll{max-height:520px;overflow:auto;border:1px solid #eaeef3;border-radius:10px}
+#p6 th{cursor:pointer;white-space:nowrap}
+#p6 td{white-space:nowrap}
+#p6 .tag.up{background:#e8f5e9;color:#2e7d32}
+#p6 .tag.down{background:#fdecea;color:#c62828}
+#p6 .tag.same{background:#eef2f7;color:#51637a}
+#p6 .tag.new{background:#e3f2fd;color:#1565c0}
+#p6 .tag.na{background:#f3f6fa;color:#7b8a9c}
+#p6 .vlr-up{color:#2e7d32;font-weight:700}
+#p6 .vlr-down{color:#c62828;font-weight:700}
+#p6 .vlr-sub{font-size:12px;color:#8494a8;font-weight:400;margin-left:4px}
+@media (max-width:640px){#p6 .vlr-tools input[type=search]{max-width:none;flex:1 1 100%}}
 </style></head>
 <body><div class="wrap">
 <header>
@@ -107,6 +127,7 @@ footer{text-align:center;color:#8494a8;font-size:12px;margin:20px 0}/* ===== T�
 <button class="tab" data-t="3">📡 Báo cáo mất sóng</button>
 <button class="tab" data-t="4">🚫 Xã/phường chưa đạt</button>
 <button class="tab" data-t="5">📶 Cell 4G lưu lượng = 0</button>
+<button class="tab" data-t="6">📈 Biến động VLR</button>
 </div>
 <div class="panel active" id="p1">
 <div class="grid2">
@@ -159,6 +180,23 @@ footer{text-align:center;color:#8494a8;font-size:12px;margin:20px 0}/* ===== T�
 <h2 class="sec" style="margin-top:20px">📶 Danh sách cell 4G có TRAFFIC_4G (MB) = 0</h2>
 <div class="scroll"><table id="tG4"></table></div>
 <div class="note">Nguồn: sMartF &bull; ran4g &gt; EUTrancell &gt; General &bull; lọc tỉnh Quảng Ngãi, TRAFFIC_4G (MB) = 0.</div>
+</div>
+<div class="panel" id="p6">
+<div id="vlrBanner"></div>
+<h2 class="sec">📈 Biến động VLR theo Site — so với VLR chuẩn <span class="vlr-sub" id="vlrBaseLbl"></span></h2>
+<div class="note" id="vlrSummary" style="margin:0 0 12px"></div>
+<div id="vlrmini" class="mini"></div>
+<div class="grid2">
+<div class="chartbox"><h3>Top site GIẢM nhiều nhất (VLR ngày − VLR chuẩn)</h3><div class="cw" style="height:320px"><canvas id="cVlrDown"></canvas></div></div>
+<div class="chartbox"><h3>Top site TĂNG nhiều nhất (VLR ngày − VLR chuẩn)</h3><div class="cw" style="height:320px"><canvas id="cVlrUp"></canvas></div></div>
+</div>
+<h2 class="sec" style="margin-top:20px">Chi tiết theo Site</h2>
+<div id="vlrSiteTools" class="vlr-tools"></div>
+<div class="vlr-scroll"><table id="tVlr"></table></div>
+<h2 class="sec" style="margin-top:20px">Tổng hợp theo Phường/Xã <span class="vlr-sub">(chỉ cộng các site khớp chuẩn)</span></h2>
+<div id="vlrXaTools" class="vlr-tools"></div>
+<div class="vlr-scroll" style="max-height:440px"><table id="tVlrXa"></table></div>
+<div class="note">Nguồn: sMartF &bull; Viễn Thông &gt; Báo cáo chi tiết &gt; 1Thuê bao VLR &gt; SITES &gt; Ngày (Từ ngày = Đến ngày = ngày liền trước, Tỉnh = Quảng Ngãi) &bull; VLR chuẩn: báo cáo VLR tháng, cột TOTAL. Site có trong VLR chuẩn nhưng thiếu trong báo cáo ngày = <b>Chưa có dữ liệu</b> (không tính giảm 100%). Site không có trong VLR chuẩn = <b>Site mới</b> (chuẩn = 0), hiển thị riêng và không cộng vào tổng. Tổng (và tổng theo phường/xã) chỉ cộng các site khớp chuẩn.</div>
 </div>
 <footer>Dashboard MTCL2026 Quảng Ngãi (Type III.3) &bull; Tạo tự động từ sMartF &amp; DS_MS online</footer>
 </div>

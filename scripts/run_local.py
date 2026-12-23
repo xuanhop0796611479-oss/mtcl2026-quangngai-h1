@@ -69,8 +69,13 @@ def preview(payload):
         csv=ROOT/'data'/'ds_ms.csv';fetch_sheet.download_csv(str(csv));ms=fetch_sheet.analyze(str(csv))
     except Exception:errors.append('Khong tai duoc DS_MS; cac so 0 o tab mat song khong phai so lieu xac nhan.')
     status=dict(payload.get('update_status',{}),errors=errors)
+    base=None
+    bp=ROOT/'data'/'vlr_chuan.json'
+    if bp.exists():
+        try:base=json.loads(bp.read_text(encoding='utf-8'))
+        except Exception:base=None
     out=ROOT/'preview_dashboard.html'
-    build_outputs.build_dashboard(payload['daily'],payload['monthly'],ms,str(out),xa_fail=payload.get('xa_fail'),cell4g=payload.get('cell4g'),xa_date=payload.get('xa_date'),cell4g_date=payload.get('cell4g_date'),update_status=status)
+    build_outputs.build_dashboard(payload['daily'],payload['monthly'],ms,str(out),xa_fail=payload.get('xa_fail'),cell4g=payload.get('cell4g'),xa_date=payload.get('xa_date'),cell4g_date=payload.get('cell4g_date'),update_status=status,vlr=payload.get('vlr'),vlr_chuan=base)
     if '--no-open' not in sys.argv and '--auto' not in sys.argv:webbrowser.open(out.as_uri())
     print('[OK] Da tao preview_dashboard.html')
 
