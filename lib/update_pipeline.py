@@ -5,8 +5,10 @@ from pathlib import Path
 from kpi_reader import parse_date, read_daily, read_monthly
 import build_outputs
 
+VN_TZ=dt.timezone(dt.timedelta(hours=7))
+
 def vn_today():
-    return (dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=7)).date()
+    return dt.datetime.now(VN_TZ).date()
 
 def reporting_window(today=None):
     today=today or vn_today();first=today.replace(day=1);last=today-dt.timedelta(days=1)
@@ -47,7 +49,7 @@ def apply_extra(payload,xa=None,g4=None,expected=None):
     return errors
 
 def save(payload,path,errors=None):
-    stamp=(dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=7)).isoformat(timespec='seconds')
+    stamp=dt.datetime.now(VN_TZ).isoformat(timespec='seconds')
     payload['updated']=stamp
     payload['update_status']={'main':'validated','errors':errors or [],'checked_at':stamp}
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)

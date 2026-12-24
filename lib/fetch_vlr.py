@@ -157,6 +157,35 @@ def _open_vlr_ngay(p):
     return ifr.content_frame()
 
 
+def _set_dates_vlr(fr, frm, to):
+    """Dien 'Tu ngay'/'Den ngay' theo nhan o (khong phu thuoc phien ban fetch_smartf)."""
+    try:
+        ids = fr.evaluate(r"""() => {
+          const out={from:null,to:null,all:[]};
+          document.querySelectorAll("input[id*='txtValue']").forEach(inp=>{
+            if(inp.offsetParent===null) return;
+            let lab=''; const td=inp.closest('td');
+            if(td){ let p=td.previousElementSibling; for(let k=0;k<2&&p;k++){ const t=(p.textContent||'').replace(/\s+/g,' ').trim(); if(t){lab=t;break;} p=p.previousElementSibling; } }
+            const n=lab.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+            out.all.push(inp.id+' <= '+lab.slice(0,30));
+            if(!out.to && /den ngay|to date/.test(n)) out.to=inp.id;
+            else if(!out.from && /tu ngay|from date/.test(n)) out.from=inp.id;
+          });
+          return out;
+        }""")
+        print('[i] O ngay VLR:', (ids or {}).get('all'))
+        if ids and ids.get('from') and ids.get('to'):
+            for key, val in (('from', frm), ('to', to)):
+                loc = fr.locator('#' + ids[key])
+                loc.fill(val); loc.press('Tab')
+                if loc.input_value().strip() != val:
+                    raise RuntimeError('Ngay bi reset sau khi nhap: ' + key)
+            return True
+    except Exception as e:
+        print('[!] Dien ngay VLR theo nhan loi:', repr(e))
+    return fs._set_date_range(fr, frm, to)
+
+
 def _fmt(day):
     if isinstance(day, str):
         return day.strip()
@@ -180,7 +209,7 @@ def run_vlr(user, password, out_path, day, province='Quang Ngai', headless=True)
             fs._login(p, user, password)
             fr = _open_vlr_ngay(p)
             time.sleep(2)
-            fs._set_date_range(fr, dstr, dstr)
+            _set_dates_vlr(fr, dstr, dstr)
             done = []
             try:
                 done = fr.evaluate(SEL_PROV_NORM, province) or []
@@ -188,8 +217,15 @@ def run_vlr(user, password, out_path, day, province='Quang Ngai', headless=True)
                 print('[!] Chon tinh loi:', repr(e))
             print('[i] Tinh da chon:', done)
             if not done:
-                fields = fs._parameter_fields(fr)
-                print('[i] Tham so bao cao VLR:', [(f['id'], f['label'], f.get('options')[:5] if f['tag'] == 'SELECT' else '') for f in fields])
+                try:
+                    fields = fs._parameter_fields(fr)
+                    print('[i] Tham so bao cao VLR:', [(f['id'], f['label'], f.get('options')[:5] if f['tag'] == 'SELECT' else '') for f in fields])
+                except Exception:
+                    try:
+                        info = fr.evaluate("() => Array.from(document.querySelectorAll(\"select[id*='ddValue']\")).map(s=>({id:s.id,opts:Array.from(s.options).slice(0,8).map(o=>o.textContent.trim())}))")
+                        print('[i] Select VLR:', info)
+                    except Exception:
+                        pass
                 raise RuntimeError('Khong chon duoc Tinh Quang Ngai trong bao cao VLR')
             time.sleep(1)
             fs._submit(fr); time.sleep(6); fs._wait_render(fr); time.sleep(4)

@@ -43,7 +43,7 @@ def _date_candidates(raw):
     if isinstance(raw, dt.date): return [raw]
     s = str(raw or '').strip()
     if not s: return []
-    if re.fullmatch(r'\d{8}(?:\.0)?', s):
+    if re.fullmatch(r'\d{8}(?:\d{2}){0,3}(?:\.0)?', s):
         try: return [dt.datetime.strptime(s[:8], '%Y%m%d').date()]
         except ValueError: return []
     out = []

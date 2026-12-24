@@ -12,7 +12,7 @@ def parse_date(v):
     if isinstance(v,dt.datetime): return v.date()
     if isinstance(v,dt.date): return v
     s=str(v or '').strip()
-    if re.fullmatch(r'\d{8}(?:\.0)?',s):
+    if re.fullmatch(r'\d{8}(?:\d{2}){0,3}(?:\.0)?',s):
         try: return dt.datetime.strptime(s[:8],'%Y%m%d').date()
         except ValueError: return None
     for fmt in ['%d/%m/%Y','%Y-%m-%d','%d-%m-%Y','%m/%d/%Y','%Y/%m/%d']:
