@@ -585,13 +585,13 @@
     }
   },
   "cell4g_date": "24/12/2026",
-  "updated": "2026-12-25T09:09:07+07:00",
-  "vlr_error": "Khong tim thay tieu de bao cao VLR (Site Name / TOTAL)",
+  "updated": "2026-12-25T09:30:13+07:00",
+  "vlr_error": "Khong tim thay tieu de bao cao VLR (Site Name / TOTAL). Dong dau: Báo cáo chi tiết VLR SITE từ ngày 24/12/2026 đến ngày 24/12/2026; VLR subs | Handset | Brand | Device_Category; STT | Ngày | TTML | Tỉnh | Phường/Xã | SiteName | 2G | 3G | 4G | 5G | VLR_PSC_5G | TOTAL | MBF_to_SAYMEE | MBF_to_MVNO_OTHER | SIM4G | HANDSET4G, SIM4G | VOLTE | ASIM | GTEL | VNSK; 1 | 24/12/2026 | Mien Trung | Quang Ngai | Dak Mon | QNIDMN06 | 143 | 93 | 236 | 6 | 0 | 3 | 6 | 1 | 1 | 5 | 6 | 0 | 2 | 236 | 236 | 236 | 59 | 0 | 225 | 158 | 51 | 51 | 40 | 68 | ; 2 | 24/12/2026 | Mien Tr",
   "update_status": {
     "main": "validated",
     "errors": [
-      "VLR: Khong tim thay tieu de bao cao VLR (Site Name / TOTAL)"
+      "VLR: Khong tim thay tieu de bao cao VLR (Site Name / TOTAL). Dong dau: Báo cáo chi tiết VLR SITE từ ngày 24/12/2026 đến ngày 24/12/2026; VLR subs | Handset | Brand | Device_Category; STT | Ngày | TTML | Tỉnh | Phường/Xã | SiteName | 2G | 3G | 4G | 5G | VLR_PSC_5G | TOTAL | MBF_to_SAYMEE | MBF_to_MVNO_OTHER | SIM4G | HANDSET4G, SIM4G | VOLTE | ASIM | GTEL | VNSK; 1 | 24/12/2026 | Mien Trung | Quang Ngai | Dak Mon | QNIDMN06 | 143 | 93 | 236 | 6 | 0 | 3 | 6 | 1 | 1 | 5 | 6 | 0 | 2 | 236 | 236 | 236 | 59 | 0 | 225 | 158 | 51 | 51 | 40 | 68 | ; 2 | 24/12/2026 | Mien Tr"
     ],
-    "checked_at": "2026-12-25T09:09:07+07:00"
+    "checked_at": "2026-12-25T09:30:13+07:00"
   }
 }
