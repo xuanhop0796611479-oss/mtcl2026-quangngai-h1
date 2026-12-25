@@ -441,6 +441,18 @@
         "traffic": 0
       },
       {
+        "cell": "KTDL12C4BB",
+        "enb": "KTDL06",
+        "xa": "Dak Pek",
+        "traffic": 0
+      },
+      {
+        "cell": "KTDL20C4BC",
+        "enb": "KTDL15",
+        "xa": "Dak Pek",
+        "traffic": 0
+      },
+      {
         "cell": "KTKP27C4BA",
         "enb": "KTKP07",
         "xa": "Mang Den",
@@ -468,24 +480,6 @@
         "cell": "KTKT27C4CC",
         "enb": "KTKT27",
         "xa": "Ia Chim",
-        "traffic": 0
-      },
-      {
-        "cell": "KTKT4JM4BA",
-        "enb": "KTKT4J",
-        "xa": "Ngok Bay",
-        "traffic": 0
-      },
-      {
-        "cell": "KTKT4JM4BB",
-        "enb": "KTKT4J",
-        "xa": "Ngok Bay",
-        "traffic": 0
-      },
-      {
-        "cell": "KTKT4JM4BC",
-        "enb": "KTKT4J",
-        "xa": "Ngok Bay",
         "traffic": 0
       },
       {
@@ -543,24 +537,6 @@
         "traffic": 0
       },
       {
-        "cell": "KTTR36M4BA",
-        "enb": "KTTR36",
-        "xa": "Mang Ri",
-        "traffic": 0
-      },
-      {
-        "cell": "KTTR36M4BB",
-        "enb": "KTTR36",
-        "xa": "Mang Ri",
-        "traffic": 0
-      },
-      {
-        "cell": "MBF_KTDL36M4BA",
-        "enb": "MBF_KTDL36",
-        "xa": "Dak Plo",
-        "traffic": 0
-      },
-      {
         "cell": "MBF_QNBS2DM4BC",
         "enb": "MBF_QNBS2D",
         "xa": "Binh Son",
@@ -573,27 +549,9 @@
         "traffic": 0
       },
       {
-        "cell": "MBF_QNNH51M4BA",
-        "enb": "MBF_QNNH51",
-        "xa": "Nghia Hanh",
-        "traffic": 0
-      },
-      {
-        "cell": "MBF_QNNH51M4BB",
-        "enb": "MBF_QNNH51",
-        "xa": "Nghia Hanh",
-        "traffic": 0
-      },
-      {
         "cell": "QNIANP23DM4DC",
         "enb": "QNIANP23",
         "xa": "An Phu",
-        "traffic": 0
-      },
-      {
-        "cell": "QNML09C4BB",
-        "enb": "QNML05",
-        "xa": "Minh Long",
         "traffic": 0
       },
       {
@@ -622,19 +580,18 @@
       }
     ],
     "summary": {
-      "total": 3270,
-      "zero": 34
+      "total": 3280,
+      "zero": 27
     }
   },
-  "cell4g_date": "21/12/2026",
-  "updated": "2026-12-25T08:39:25+07:00",
+  "cell4g_date": "24/12/2026",
+  "updated": "2026-12-25T09:09:07+07:00",
   "vlr_error": "Khong tim thay tieu de bao cao VLR (Site Name / TOTAL)",
   "update_status": {
     "main": "validated",
     "errors": [
-      "4G chua tai duoc; giu nguyen ngay so lieu cu",
       "VLR: Khong tim thay tieu de bao cao VLR (Site Name / TOTAL)"
     ],
-    "checked_at": "2026-12-25T08:39:25+07:00"
+    "checked_at": "2026-12-25T09:09:07+07:00"
   }
 }
