@@ -335,15 +335,27 @@
       "sl_xa": 96.0,
       "dg": "KHONG_DAT",
       "date": "28/12/2026"
+    },
+    {
+      "xa": 93.75,
+      "mtcl": 98.27,
+      "kpi": 96.26,
+      "qos": 98.82,
+      "vhkt": 100.0,
+      "mll": 22.34,
+      "sotram": 2092.0,
+      "sl_xa": 96.0,
+      "dg": "DAT",
+      "date": "29/12/2026"
     }
   ],
   "monthly": {
-    "xa": 93.75,
-    "mtcl": 97.77,
-    "kpi": 97.11,
+    "xa": 94.79,
+    "mtcl": 97.79,
+    "kpi": 97.08,
     "qos": 98.69,
-    "vhkt": 97.97,
-    "mll": 39.28,
+    "vhkt": 98.04,
+    "mll": 38.7,
     "sotram": null,
     "sl_xa": 96.0,
     "dg": "DAT",
@@ -351,157 +363,67 @@
   },
   "xa_fail": [
     {
-      "xa": "Mang But",
-      "mtcl": 72.0,
-      "dg": "KHONG DAT",
-      "kpi": 60.0,
-      "qos": 100.0,
-      "vhkt": 100.0,
-      "anm": 0.0,
-      "traffic": 11.05
-    },
-    {
-      "xa": "Ba Dinh",
-      "mtcl": 77.8,
-      "dg": "KHONG DAT",
-      "kpi": 70.0,
-      "qos": 96.0,
-      "vhkt": 100.0,
-      "anm": 0.0,
-      "traffic": 168.55
-    },
-    {
       "xa": "Dang Thuy Tram",
-      "mtcl": 82.47,
+      "mtcl": 84.49,
       "dg": "KHONG DAT",
-      "kpi": 74.95,
-      "qos": 100.0,
+      "kpi": 80.0,
+      "qos": 94.95,
       "vhkt": 100.0,
       "anm": 0.0,
       "traffic": 233.14
     },
     {
-      "xa": "Son Tay",
-      "mtcl": 82.72,
-      "dg": "KHONG DAT",
-      "kpi": 75.51,
-      "qos": 99.55,
-      "vhkt": 80.0,
-      "anm": 0.0,
-      "traffic": 58.7
-    },
-    {
-      "xa": "Mo Rai",
-      "mtcl": 86.32,
-      "dg": "KHONG DAT",
-      "kpi": 81.16,
-      "qos": 98.35,
-      "vhkt": 100.0,
-      "anm": 0.0,
-      "traffic": 91.81
-    },
-    {
-      "xa": "Ba Dong",
-      "mtcl": 87.18,
-      "dg": "KHONG DAT",
-      "kpi": 82.43,
-      "qos": 98.26,
-      "vhkt": 100.0,
-      "anm": 0.0,
-      "traffic": 147.69
-    },
-    {
-      "xa": "Son Tay Ha",
-      "mtcl": 88.16,
-      "dg": "KHONG DAT",
-      "kpi": 84.9,
-      "qos": 95.77,
-      "vhkt": 80.0,
-      "anm": 0.0,
-      "traffic": 161.69
-    },
-    {
-      "xa": "Dac Khu Ly Son",
-      "mtcl": 88.58,
-      "dg": "KHONG DAT",
-      "kpi": 84.4,
-      "qos": 98.32,
-      "vhkt": 60.0,
-      "anm": 0.0,
-      "traffic": 569.44
-    },
-    {
-      "xa": "Mang Den",
-      "mtcl": 89.12,
-      "dg": "KHONG DAT",
-      "kpi": 84.8,
-      "qos": 99.2,
-      "vhkt": 100.0,
-      "anm": 0.0,
-      "traffic": 1329.02
-    },
-    {
       "xa": "Ba To W",
-      "mtcl": 89.14,
+      "mtcl": 87.11,
       "dg": "KHONG DAT",
-      "kpi": 84.52,
-      "qos": 99.91,
+      "kpi": 82.13,
+      "qos": 98.73,
       "vhkt": 100.0,
       "anm": 0.0,
       "traffic": 146.7
     },
     {
-      "xa": "Ba Vi",
-      "mtcl": 89.58,
+      "xa": "Dac Khu Ly Son",
+      "mtcl": 91.63,
       "dg": "KHONG DAT",
-      "kpi": 90.0,
-      "qos": 88.59,
+      "kpi": 89.22,
+      "qos": 97.24,
       "vhkt": 100.0,
       "anm": 0.0,
-      "traffic": 259.2
+      "traffic": 373.08
+    },
+    {
+      "xa": "Nghia Lo",
+      "mtcl": 92.26,
+      "dg": "KHONG DAT",
+      "kpi": 89.31,
+      "qos": 99.15,
+      "vhkt": 100.0,
+      "anm": 0.0,
+      "traffic": 10680.53
     },
     {
       "xa": "Mang Ri",
-      "mtcl": 91.24,
+      "mtcl": 92.48,
       "dg": "KHONG DAT",
-      "kpi": 87.65,
-      "qos": 99.61,
-      "vhkt": 100.0,
+      "kpi": 89.26,
+      "qos": 100.0,
+      "vhkt": 80.0,
       "anm": 0.0,
       "traffic": 128.88
     },
     {
-      "xa": "Sa Loong",
-      "mtcl": 93.21,
+      "xa": "Ngok Bay",
+      "mtcl": 93.19,
       "dg": "KHONG DAT",
-      "kpi": 90.3,
-      "qos": 100.0,
-      "vhkt": 100.0,
-      "anm": 0.0,
-      "traffic": 518.36
-    },
-    {
-      "xa": "Ngok Reo",
-      "mtcl": 93.33,
-      "dg": "KHONG DAT",
-      "kpi": 90.47,
-      "qos": 100.0,
+      "kpi": 91.29,
+      "qos": 97.62,
       "vhkt": 60.0,
       "anm": 0.0,
-      "traffic": 1108.43
-    },
-    {
-      "xa": "Son Ha J",
-      "mtcl": 93.9,
-      "dg": "KHONG DAT",
-      "kpi": 91.87,
-      "qos": 98.62,
-      "vhkt": 80.0,
-      "anm": 0.0,
-      "traffic": 1584.42
+      "traffic": 1873.82
     }
   ],
-  "xa_date": "27/12/2026",
+  "xa_date": "29/12/2026",
   "cell4g": {
     "list": [
       {
@@ -655,8 +577,14 @@
         "traffic": 0
       },
       {
-        "cell": "QNBT19C4BC",
-        "enb": "QNBT19",
+        "cell": "QNBT16M4BB",
+        "enb": "QNBT16",
+        "xa": "Ba To O",
+        "traffic": 0
+      },
+      {
+        "cell": "QNBT16M4BC",
+        "enb": "QNBT16",
         "xa": "Ba To O",
         "traffic": 0
       },
@@ -692,20 +620,18 @@
       }
     ],
     "summary": {
-      "total": 3280,
-      "zero": 31
+      "total": 3274,
+      "zero": 32
     }
   },
-  "cell4g_date": "27/12/2026",
-  "updated": "2026-12-29T08:51:24+07:00",
-  "vlr_error": "Khong tim thay tieu de bao cao VLR (Site Name / TOTAL). Dong dau: Báo cáo chi tiết VLR SITE từ ngày 28/12/2026 đến ngày 28/12/2026; VLR subs | Handset | Brand | Device_Category; STT | Ngày | TTML | Tỉnh | Phường/Xã | SiteName | 2G | 3G | 4G | 5G | VLR_PSC_5G | TOTAL | MBF_to_SAYMEE | MBF_to_MVNO_OTHER | SIM4G | HANDSET4G, SIM4G | VOLTE | ASIM | GTEL | VNSK; 1 | 28/12/2026 | Mien Trung | Quang Ngai | Tho Phong | QNIXTP18 | 40 | 48 | 88 | 1 | 0 | 2 | 2 | 3 | 3 | 5 | 8 | 0 | 0 | 87 | 88 | 88 | 31 | 0 | 77 | 55 | 26 | 1 | 11 | 17 | 22 | 3; 2 | 28/12/2026 | Mien Tr",
+  "cell4g_date": "29/12/2026",
+  "updated": "2026-12-30T10:36:59+07:00",
+  "vlr_error": "Khong tim thay tieu de bao cao VLR (Site Name / TOTAL). Dong dau: Báo cáo chi tiết VLR SITE từ ngày 29/12/2026 đến ngày 29/12/2026; VLR subs | Handset | Brand | Device_Category; STT | Ngày | TTML | Tỉnh | Phường/Xã | SiteName | 2G | 3G | 4G | 5G | VLR_PSC_5G | TOTAL | MBF_to_SAYMEE | MBF_to_MVNO_OTHER | SIM4G | HANDSET4G, SIM4G | VOLTE | ASIM | GTEL | VNSK; 1 | 29/12/2026 | Mien Trung | Quang Ngai | Khanh Cuong | QNIXKC09 | 38 | 27 | 65 | 2 | 2 | 2 | 0 | 3 | 1 | 1 | 2 | 0 | 1 | 65 | 65 | 65 | 14 | 0 | 58 | 39 | 13 | 9 | 13 | 17 | 1 | ; 2 | 29/12/2026 | Mien Tr",
   "update_status": {
     "main": "validated",
     "errors": [
-      "XA chua tai duoc; giu nguyen ngay so lieu cu",
-      "4G chua tai duoc; giu nguyen ngay so lieu cu",
-      "VLR: Khong tim thay tieu de bao cao VLR (Site Name / TOTAL). Dong dau: Báo cáo chi tiết VLR SITE từ ngày 28/12/2026 đến ngày 28/12/2026; VLR subs | Handset | Brand | Device_Category; STT | Ngày | TTML | Tỉnh | Phường/Xã | SiteName | 2G | 3G | 4G | 5G | VLR_PSC_5G | TOTAL | MBF_to_SAYMEE | MBF_to_MVNO_OTHER | SIM4G | HANDSET4G, SIM4G | VOLTE | ASIM | GTEL | VNSK; 1 | 28/12/2026 | Mien Trung | Quang Ngai | Tho Phong | QNIXTP18 | 40 | 48 | 88 | 1 | 0 | 2 | 2 | 3 | 3 | 5 | 8 | 0 | 0 | 87 | 88 | 88 | 31 | 0 | 77 | 55 | 26 | 1 | 11 | 17 | 22 | 3; 2 | 28/12/2026 | Mien Tr"
+      "VLR: Khong tim thay tieu de bao cao VLR (Site Name / TOTAL). Dong dau: Báo cáo chi tiết VLR SITE từ ngày 29/12/2026 đến ngày 29/12/2026; VLR subs | Handset | Brand | Device_Category; STT | Ngày | TTML | Tỉnh | Phường/Xã | SiteName | 2G | 3G | 4G | 5G | VLR_PSC_5G | TOTAL | MBF_to_SAYMEE | MBF_to_MVNO_OTHER | SIM4G | HANDSET4G, SIM4G | VOLTE | ASIM | GTEL | VNSK; 1 | 29/12/2026 | Mien Trung | Quang Ngai | Khanh Cuong | QNIXKC09 | 38 | 27 | 65 | 2 | 2 | 2 | 0 | 3 | 1 | 1 | 2 | 0 | 1 | 65 | 65 | 65 | 14 | 0 | 58 | 39 | 13 | 9 | 13 | 17 | 1 | ; 2 | 29/12/2026 | Mien Tr"
     ],
-    "checked_at": "2026-12-29T08:51:24+07:00"
+    "checked_at": "2026-12-30T10:36:59+07:00"
   }
 }
