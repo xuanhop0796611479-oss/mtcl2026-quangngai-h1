@@ -1,377 +1,29 @@
 {
   "daily": [
     {
-      "xa": 88.54,
-      "mtcl": 98.44,
-      "kpi": 96.6,
-      "qos": 99.02,
-      "vhkt": 100.0,
-      "mll": 39.34,
-      "sotram": 2087.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "01/12/2026"
-    },
-    {
-      "xa": 87.5,
-      "mtcl": 98.49,
-      "kpi": 96.83,
-      "qos": 98.8,
-      "vhkt": 100.0,
-      "mll": 34.34,
-      "sotram": 2091.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "02/12/2026"
-    },
-    {
-      "xa": 88.54,
-      "mtcl": 98.43,
-      "kpi": 96.8,
-      "qos": 98.57,
-      "vhkt": 100.0,
-      "mll": 36.69,
-      "sotram": 2094.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "03/12/2026"
-    },
-    {
-      "xa": 86.46,
-      "mtcl": 98.48,
-      "kpi": 97.03,
-      "qos": 98.72,
-      "vhkt": 99.8,
-      "mll": 42.18,
-      "sotram": 2093.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "04/12/2026"
-    },
-    {
-      "xa": 84.38,
-      "mtcl": 97.14,
-      "kpi": 96.48,
-      "qos": 98.72,
-      "vhkt": 97.0,
-      "mll": 52.65,
-      "sotram": 2093.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "05/12/2026"
-    },
-    {
-      "xa": 91.67,
-      "mtcl": 98.7,
-      "kpi": 97.22,
-      "qos": 99.04,
-      "vhkt": 100.0,
-      "mll": 34.52,
-      "sotram": 2094.0,
-      "sl_xa": 96.0,
-      "dg": "DAT",
-      "date": "06/12/2026"
-    },
-    {
-      "xa": 91.67,
-      "mtcl": 98.88,
-      "kpi": 97.74,
-      "qos": 98.93,
-      "vhkt": 100.0,
-      "mll": 17.25,
-      "sotram": 2094.0,
-      "sl_xa": 96.0,
-      "dg": "DAT",
-      "date": "07/12/2026"
-    },
-    {
-      "xa": 82.29,
-      "mtcl": 98.44,
-      "kpi": 97.33,
-      "qos": 97.52,
-      "vhkt": 100.0,
-      "mll": 37.0,
-      "sotram": 2095.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "08/12/2026"
-    },
-    {
-      "xa": 85.42,
-      "mtcl": 98.22,
-      "kpi": 96.98,
-      "qos": 97.16,
-      "vhkt": 100.0,
-      "mll": 24.38,
-      "sotram": 2096.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "09/12/2026"
-    },
-    {
-      "xa": 88.54,
-      "mtcl": 98.35,
-      "kpi": 97.06,
-      "qos": 97.63,
-      "vhkt": 100.0,
-      "mll": 38.91,
-      "sotram": 2098.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "10/12/2026"
-    },
-    {
-      "xa": 93.75,
-      "mtcl": 98.72,
-      "kpi": 97.48,
-      "qos": 98.63,
-      "vhkt": 100.0,
-      "mll": 16.43,
-      "sotram": 2098.0,
-      "sl_xa": 96.0,
-      "dg": "DAT",
-      "date": "11/12/2026"
-    },
-    {
-      "xa": 88.54,
-      "mtcl": 98.18,
-      "kpi": 97.32,
-      "qos": 98.66,
-      "vhkt": 98.8,
-      "mll": 46.17,
-      "sotram": 2096.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "12/12/2026"
-    },
-    {
-      "xa": 88.54,
-      "mtcl": 98.67,
-      "kpi": 97.13,
-      "qos": 99.09,
-      "vhkt": 100.0,
-      "mll": 30.33,
-      "sotram": 2096.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "13/12/2026"
-    },
-    {
-      "xa": 86.46,
-      "mtcl": 98.5,
-      "kpi": 96.95,
-      "qos": 98.6,
-      "vhkt": 100.0,
-      "mll": 35.27,
-      "sotram": 2096.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "14/12/2026"
-    },
-    {
-      "xa": 92.71,
-      "mtcl": 98.64,
-      "kpi": 97.19,
-      "qos": 98.84,
-      "vhkt": 100.0,
-      "mll": 33.36,
-      "sotram": 2097.0,
-      "sl_xa": 96.0,
-      "dg": "DAT",
-      "date": "15/12/2026"
-    },
-    {
-      "xa": 91.67,
-      "mtcl": 98.59,
-      "kpi": 97.1,
-      "qos": 98.74,
-      "vhkt": 100.0,
-      "mll": 37.84,
-      "sotram": 2093.0,
-      "sl_xa": 96.0,
-      "dg": "DAT",
-      "date": "16/12/2026"
-    },
-    {
       "xa": 90.63,
-      "mtcl": 98.7,
-      "kpi": 97.34,
-      "qos": 98.84,
+      "mtcl": 98.88,
+      "kpi": 97.62,
+      "qos": 99.17,
       "vhkt": 100.0,
-      "mll": 21.63,
-      "sotram": 2094.0,
+      "mll": 33.67,
+      "sotram": 2084.0,
       "sl_xa": 96.0,
       "dg": "DAT",
-      "date": "17/12/2026"
-    },
-    {
-      "xa": 87.5,
-      "mtcl": 98.68,
-      "kpi": 97.21,
-      "qos": 98.97,
-      "vhkt": 100.0,
-      "mll": 37.41,
-      "sotram": 2095.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "18/12/2026"
-    },
-    {
-      "xa": 84.38,
-      "mtcl": 89.32,
-      "kpi": 96.9,
-      "qos": 98.78,
-      "vhkt": 77.0,
-      "mll": 70.94,
-      "sotram": 2093.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "19/12/2026"
-    },
-    {
-      "xa": 89.58,
-      "mtcl": 98.21,
-      "kpi": 96.81,
-      "qos": 99.04,
-      "vhkt": 99.2,
-      "mll": 44.21,
-      "sotram": 2092.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "20/12/2026"
-    },
-    {
-      "xa": 93.75,
-      "mtcl": 98.54,
-      "kpi": 97.06,
-      "qos": 98.59,
-      "vhkt": 100.0,
-      "mll": 25.56,
-      "sotram": 2091.0,
-      "sl_xa": 96.0,
-      "dg": "DAT",
-      "date": "21/12/2026"
-    },
-    {
-      "xa": 88.54,
-      "mtcl": 98.64,
-      "kpi": 97.33,
-      "qos": 98.55,
-      "vhkt": 100.0,
-      "mll": 39.79,
-      "sotram": 2089.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "22/12/2026"
-    },
-    {
-      "xa": 89.58,
-      "mtcl": 90.64,
-      "kpi": 97.2,
-      "qos": 98.82,
-      "vhkt": 80.0,
-      "mll": 69.19,
-      "sotram": 2028.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "23/12/2026"
-    },
-    {
-      "xa": 88.54,
-      "mtcl": 98.73,
-      "kpi": 97.26,
-      "qos": 99.13,
-      "vhkt": 100.0,
-      "mll": 38.13,
-      "sotram": 2035.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "24/12/2026"
-    },
-    {
-      "xa": 88.54,
-      "mtcl": 97.66,
-      "kpi": 97.93,
-      "qos": 98.82,
-      "vhkt": 96.8,
-      "mll": 53.31,
-      "sotram": 2095.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "25/12/2026"
-    },
-    {
-      "xa": 87.5,
-      "mtcl": 96.16,
-      "kpi": 96.35,
-      "qos": 98.9,
-      "vhkt": 94.6,
-      "mll": 62.12,
-      "sotram": 2096.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "26/12/2026"
-    },
-    {
-      "xa": 84.38,
-      "mtcl": 98.8,
-      "kpi": 97.39,
-      "qos": 99.24,
-      "vhkt": 100.0,
-      "mll": 39.56,
-      "sotram": 2095.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "27/12/2026"
-    },
-    {
-      "xa": 91.67,
-      "mtcl": 98.56,
-      "kpi": 96.95,
-      "qos": 98.92,
-      "vhkt": 100.0,
-      "mll": 41.33,
-      "sotram": 2097.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "28/12/2026"
-    },
-    {
-      "xa": 93.75,
-      "mtcl": 98.27,
-      "kpi": 96.26,
-      "qos": 98.82,
-      "vhkt": 100.0,
-      "mll": 22.34,
-      "sotram": 2092.0,
-      "sl_xa": 96.0,
-      "dg": "DAT",
-      "date": "29/12/2026"
-    },
-    {
-      "xa": 87.5,
-      "mtcl": 98.73,
-      "kpi": 97.42,
-      "qos": 98.83,
-      "vhkt": 100.0,
-      "mll": 39.04,
-      "sotram": 2093.0,
-      "sl_xa": 96.0,
-      "dg": "KHONG_DAT",
-      "date": "30/12/2026"
+      "date": "01/01/2027"
     }
   ],
   "monthly": {
-    "xa": 93.75,
-    "mtcl": 97.82,
-    "kpi": 97.09,
-    "qos": 98.7,
-    "vhkt": 98.11,
-    "mll": 38.71,
-    "sotram": null,
+    "xa": 90.63,
+    "mtcl": 98.88,
+    "kpi": 97.62,
+    "qos": 99.17,
+    "vhkt": 100.0,
+    "mll": 33.67,
+    "sotram": 2084.0,
     "sl_xa": 96.0,
     "dg": "DAT",
-    "period": "2026-12"
+    "period": "2027-01"
   },
   "xa_fail": [
     {
@@ -382,120 +34,90 @@
       "qos": 100.0,
       "vhkt": 60.0,
       "anm": 0.0,
-      "traffic": 11.05
+      "traffic": 8.94
     },
     {
       "xa": "Mo Rai",
-      "mtcl": 78.28,
+      "mtcl": 79.76,
       "dg": "KHONG DAT",
-      "kpi": 69.22,
-      "qos": 99.43,
-      "vhkt": 79.0,
-      "anm": 0.0,
-      "traffic": 91.81
-    },
-    {
-      "xa": "Dak Sao",
-      "mtcl": 86.77,
-      "dg": "KHONG DAT",
-      "kpi": 81.1,
+      "kpi": 71.09,
       "qos": 100.0,
-      "vhkt": 100.0,
-      "anm": 0.0,
-      "traffic": 191.76
-    },
-    {
-      "xa": "Ba Dong",
-      "mtcl": 87.1,
-      "dg": "KHONG DAT",
-      "kpi": 82.43,
-      "qos": 97.98,
-      "vhkt": 100.0,
-      "anm": 0.0,
-      "traffic": 147.69
-    },
-    {
-      "xa": "Mang Ri",
-      "mtcl": 87.32,
-      "dg": "KHONG DAT",
-      "kpi": 82.19,
-      "qos": 99.3,
-      "vhkt": 100.0,
-      "anm": 0.0,
-      "traffic": 128.88
-    },
-    {
-      "xa": "Ba To W",
-      "mtcl": 87.46,
-      "dg": "KHONG DAT",
-      "kpi": 82.1,
-      "qos": 99.97,
-      "vhkt": 100.0,
-      "anm": 0.0,
-      "traffic": 146.7
-    },
-    {
-      "xa": "Dac Khu Ly Son",
-      "mtcl": 88.58,
-      "dg": "KHONG DAT",
-      "kpi": 84.86,
-      "qos": 97.26,
       "vhkt": 80.0,
       "anm": 0.0,
-      "traffic": 569.44
+      "traffic": 96.95
     },
     {
       "xa": "Dang Thuy Tram",
-      "mtcl": 89.47,
+      "mtcl": 89.63,
       "dg": "KHONG DAT",
-      "kpi": 84.95,
+      "kpi": 85.19,
       "qos": 100.0,
       "vhkt": 100.0,
       "anm": 0.0,
-      "traffic": 233.14
-    },
-    {
-      "xa": "Ngok Reo",
-      "mtcl": 91.22,
-      "dg": "KHONG DAT",
-      "kpi": 87.45,
-      "qos": 100.0,
-      "vhkt": 60.0,
-      "anm": 0.0,
-      "traffic": 1108.43
-    },
-    {
-      "xa": "Ngok Bay",
-      "mtcl": 92.39,
-      "dg": "KHONG DAT",
-      "kpi": 90.38,
-      "qos": 97.07,
-      "vhkt": 100.0,
-      "anm": 0.0,
-      "traffic": 1873.82
-    },
-    {
-      "xa": "Ia Chim",
-      "mtcl": 93.0,
-      "dg": "KHONG DAT",
-      "kpi": 90.24,
-      "qos": 99.43,
-      "vhkt": 100.0,
-      "anm": 0.0,
-      "traffic": 1609.33
+      "traffic": 191.0
     },
     {
       "xa": "Son Ha F",
-      "mtcl": 93.77,
+      "mtcl": 89.65,
       "dg": "KHONG DAT",
-      "kpi": 91.96,
-      "qos": 98.0,
+      "kpi": 85.21,
+      "qos": 100.0,
       "vhkt": 100.0,
       "anm": 0.0,
-      "traffic": 478.39
+      "traffic": 443.1
+    },
+    {
+      "xa": "Ba Dong",
+      "mtcl": 89.84,
+      "dg": "KHONG DAT",
+      "kpi": 85.48,
+      "qos": 100.0,
+      "vhkt": 100.0,
+      "anm": 0.0,
+      "traffic": 150.57
+    },
+    {
+      "xa": "Mang Ri",
+      "mtcl": 92.83,
+      "dg": "KHONG DAT",
+      "kpi": 90.72,
+      "qos": 97.75,
+      "vhkt": 80.0,
+      "anm": 0.0,
+      "traffic": 126.2
+    },
+    {
+      "xa": "Son Ha J",
+      "mtcl": 93.3,
+      "dg": "KHONG DAT",
+      "kpi": 92.49,
+      "qos": 95.18,
+      "vhkt": 100.0,
+      "anm": 0.0,
+      "traffic": 1429.94
+    },
+    {
+      "xa": "Kon Plong",
+      "mtcl": 93.47,
+      "dg": "KHONG DAT",
+      "kpi": 91.82,
+      "qos": 97.33,
+      "vhkt": 80.0,
+      "anm": 0.0,
+      "traffic": 296.86
+    },
+    {
+      "xa": "Ia Toi",
+      "mtcl": 93.98,
+      "dg": "KHONG DAT",
+      "kpi": 91.4,
+      "qos": 100.0,
+      "vhkt": 100.0,
+      "anm": 0.0,
+      "traffic": 195.75
     }
   ],
-  "xa_date": "30/12/2026",
+  "xa_date": "01/01/2027",
   "cell4g": {
     "list": [
       {
@@ -523,6 +145,24 @@
         "traffic": 0
       },
       {
+        "cell": "KTDH45C4BA",
+        "enb": "KTDH04",
+        "xa": "Dak Ha",
+        "traffic": 0
+      },
+      {
+        "cell": "KTDH45C4BB",
+        "enb": "KTDH04",
+        "xa": "Dak Ha",
+        "traffic": 0
+      },
+      {
+        "cell": "KTDH45C4BC",
+        "enb": "KTDH04",
+        "xa": "Dak Ha",
+        "traffic": 0
+      },
+      {
         "cell": "KTDL12C4BB",
         "enb": "KTDL06",
         "xa": "Dak Pek",
@@ -535,21 +175,15 @@
         "traffic": 0
       },
       {
-        "cell": "KTKP11M4BA",
-        "enb": "KTKP11",
-        "xa": "Kon Plong",
+        "cell": "KTKP24C4BA",
+        "enb": "KTKP16",
+        "xa": "Mang Ri",
         "traffic": 0
       },
       {
-        "cell": "KTKP11M4BB",
-        "enb": "KTKP11",
-        "xa": "Kon Plong",
-        "traffic": 0
-      },
-      {
-        "cell": "KTKP11M4BC",
-        "enb": "KTKP11",
-        "xa": "Kon Plong",
+        "cell": "KTKP24C4BB",
+        "enb": "KTKP16",
+        "xa": "Mang Ri",
         "traffic": 0
       },
       {
@@ -637,24 +271,6 @@
         "traffic": 0
       },
       {
-        "cell": "MBF_KTDL36M4BA",
-        "enb": "MBF_KTDL36",
-        "xa": "Dak Plo",
-        "traffic": 0
-      },
-      {
-        "cell": "MBF_QNBS2AM4BA",
-        "enb": "MBF_QNBS2A",
-        "xa": "Binh Son",
-        "traffic": 0
-      },
-      {
-        "cell": "MBF_QNBS2AM4BB",
-        "enb": "MBF_QNBS2A",
-        "xa": "Binh Son",
-        "traffic": 0
-      },
-      {
         "cell": "MBF_QNBS2DM4BC",
         "enb": "MBF_QNBS2D",
         "xa": "Binh Son",
@@ -670,18 +286,6 @@
         "cell": "QNIANP23DM4DC",
         "enb": "QNIANP23",
         "xa": "An Phu",
-        "traffic": 0
-      },
-      {
-        "cell": "QNML09C4BB",
-        "enb": "QNML05",
-        "xa": "Minh Long",
-        "traffic": 0
-      },
-      {
-        "cell": "QNML10M4BC",
-        "enb": "QNML10",
-        "xa": "Son Mai",
         "traffic": 0
       },
       {
@@ -710,18 +314,18 @@
       }
     ],
     "summary": {
-      "total": 3274,
-      "zero": 35
+      "total": 3219,
+      "zero": 32
     }
   },
-  "cell4g_date": "30/12/2026",
-  "updated": "2026-12-31T11:36:43+07:00",
-  "vlr_error": "Khong tim thay tieu de bao cao VLR (Site Name / TOTAL). Dong dau: Báo cáo chi tiết VLR SITE từ ngày 30/12/2026 đến ngày 30/12/2026; VLR subs | Handset | Brand | Device_Category; STT | Ngày | TTML | Tỉnh | Phường/Xã | SiteName | 2G | 3G | 4G | 5G | VLR_PSC_5G | TOTAL | MBF_to_SAYMEE | MBF_to_MVNO_OTHER | SIM4G | HANDSET4G, SIM4G | VOLTE | ASIM | GTEL | VNSK; 1 | 30/12/2026 | Mien Trung | Quang Ngai | Cam Thanh | QNICAT09 | 0 | 482 | 372 | 83 | 323 | 854 | 0 | 10 | 1 | 7 | 16 | 17 | 0 | 6 | 9 | 15 | 0 | 4 | 846 | 853 | 843 | 343 | 0 | 4; 2 | 30/12/2026 | Mien Tr",
+  "cell4g_date": "01/01/2027",
+  "updated": "2027-01-02T08:32:19+07:00",
+  "vlr_error": "Khong tim thay tieu de bao cao VLR (Site Name / TOTAL). Dong dau: Báo cáo chi tiết VLR SITE từ ngày 01/01/2027 đến ngày 01/01/2027; VLR subs | Handset | Brand | Device_Category; STT | Ngày | TTML | Tỉnh | Phường/Xã | SiteName | 2G | 3G | 4G | 5G | VLR_PSC_5G | TOTAL | MBF_to_SAYMEE | MBF_to_MVNO_OTHER | SIM4G | HANDSET4G, SIM4G | VOLTE | ASIM | GTEL | VNSK; 1 | 01/01/2027 | Mien Trung | Quang Ngai | Ba Gia | QNIXBG08 | 23 | 67 | 90 | 3 | 0 | 4 | 2 | 3 | 2 | 5 | 7 | 0 | 0 | 88 | 90 | 89 | 30 | 0 | 80 | 48 | 30 | 2 | 12 | 17 | 28 | 33 |; 2 | 01/01/2027 | Mien Tr",
   "update_status": {
     "main": "validated",
     "errors": [
-      "VLR: Khong tim thay tieu de bao cao VLR (Site Name / TOTAL). Dong dau: Báo cáo chi tiết VLR SITE từ ngày 30/12/2026 đến ngày 30/12/2026; VLR subs | Handset | Brand | Device_Category; STT | Ngày | TTML | Tỉnh | Phường/Xã | SiteName | 2G | 3G | 4G | 5G | VLR_PSC_5G | TOTAL | MBF_to_SAYMEE | MBF_to_MVNO_OTHER | SIM4G | HANDSET4G, SIM4G | VOLTE | ASIM | GTEL | VNSK; 1 | 30/12/2026 | Mien Trung | Quang Ngai | Cam Thanh | QNICAT09 | 0 | 482 | 372 | 83 | 323 | 854 | 0 | 10 | 1 | 7 | 16 | 17 | 0 | 6 | 9 | 15 | 0 | 4 | 846 | 853 | 843 | 343 | 0 | 4; 2 | 30/12/2026 | Mien Tr"
+      "VLR: Khong tim thay tieu de bao cao VLR (Site Name / TOTAL). Dong dau: Báo cáo chi tiết VLR SITE từ ngày 01/01/2027 đến ngày 01/01/2027; VLR subs | Handset | Brand | Device_Category; STT | Ngày | TTML | Tỉnh | Phường/Xã | SiteName | 2G | 3G | 4G | 5G | VLR_PSC_5G | TOTAL | MBF_to_SAYMEE | MBF_to_MVNO_OTHER | SIM4G | HANDSET4G, SIM4G | VOLTE | ASIM | GTEL | VNSK; 1 | 01/01/2027 | Mien Trung | Quang Ngai | Ba Gia | QNIXBG08 | 23 | 67 | 90 | 3 | 0 | 4 | 2 | 3 | 2 | 5 | 7 | 0 | 0 | 88 | 90 | 89 | 30 | 0 | 80 | 48 | 30 | 2 | 12 | 17 | 28 | 33 |; 2 | 01/01/2027 | Mien Tr"
     ],
-    "checked_at": "2026-12-31T11:36:43+07:00"
+    "checked_at": "2027-01-02T08:32:19+07:00"
   }
 }
